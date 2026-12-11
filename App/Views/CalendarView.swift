@@ -24,8 +24,11 @@ struct CalendarView: View {
             .padding(.horizontal)
 
             LazyVGrid(columns: columns, spacing: 6) {
-                ForEach(cal.veryShortWeekdaySymbols, id: \.self) {
-                    Text($0).font(.caption).foregroundStyle(.secondary)
+                // Index-keyed: the symbols repeat ("S", "T"), and value-keyed ForEach drops duplicates.
+                // Rotated so the header matches cal.firstWeekday (e.g. Monday-first locales).
+                ForEach(0..<7, id: \.self) { i in
+                    Text(cal.veryShortWeekdaySymbols[(i + cal.firstWeekday - 1) % 7])
+                        .font(.caption).foregroundStyle(.secondary)
                 }
                 ForEach(0..<leadingBlanks, id: \.self) { _ in Color.clear.frame(height: 40) }
                 ForEach(daysInMonth, id: \.self) { date in

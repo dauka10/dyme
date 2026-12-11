@@ -1,5 +1,7 @@
 # Dyme: NFC focus + goal evaluation (iOS)
 
+**Working on this with the team? Start with [CONTRIBUTING.md](CONTRIBUTING.md).**
+
 ```
 project.yml                 XcodeGen spec → `xcodegen generate` creates Dyme.xcodeproj
 Packages/DymeCore/          Pure Swift package (no UI frameworks), tested on macOS
@@ -24,7 +26,8 @@ docs/OPPORTUNITIES.md       Benefits, "slits", dead ends, MVP shortlist
 ```sh
 brew install xcodegen && xcodegen generate
 (cd Packages/DymeCore && swift test)                 # engine tests
-open Dyme.xcodeproj                                  # set DEVELOPMENT_TEAM, run on a real iPhone
+cp Config/Local.example.xcconfig Config/Local.xcconfig   # your team ID for device builds
+open Dyme.xcodeproj
 ```
 Screen Time shielding and NFC only work on a **physical device**. Distribution needs Apple's
 **Family Controls (Distribution)** entitlement for the app *and each extension*. Request it early.

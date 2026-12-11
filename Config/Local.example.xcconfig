@@ -1,0 +1,8 @@
+// Copy to Config/Local.xcconfig (gitignored) to sign and run on YOUR iPhone without touching shared files.
+// Team ID: developer.apple.com → Account → Membership details (a free Apple ID works for device testing,
+// but Screen Time and NFC capabilities need a paid team).
+DEVELOPMENT_TEAM = ABCDE12345
+
+// If you're on a different Apple team from the owner, the shared bundle ID won't be available to you.
+// Use your own, e.g.:
+// DYME_BUNDLE_ID = com.yourname.dyme

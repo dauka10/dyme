@@ -6,4 +6,10 @@ OPENALEX_API_KEY =
 // so change it to a reverse-DNS name you own. CI overrides it with the DYME_BUNDLE_ID repo variable.
 DYME_BUNDLE_ID = com.dyme.focus
 DYME_APP_GROUP = group.$(DYME_BUNDLE_ID)
+
+// Your Apple team for signing. Set it in Local.xcconfig, not here.
+DEVELOPMENT_TEAM =
+
+// Optional per-machine files, both gitignored. Later includes win.
 #include? "Secrets.xcconfig"
+#include? "Local.xcconfig"

@@ -22,6 +22,7 @@
 		514AADA159D6BB9CA014AAF6 /* Scholarly.swift in Sources */ = {isa = PBXBuildFile; fileRef = 231B29F8179961547AE440CF /* Scholarly.swift */; };
 		519D5700FA2F202860CB0E32 /* SelectionStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE4692838D02195863EA125E /* SelectionStore.swift */; };
 		5727EF5B88BEA6D9B611A37B /* SelectionStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE4692838D02195863EA125E /* SelectionStore.swift */; };
+		67D5300AC5D77FD49A77E4F0 /* DemoData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3FE25300CED72342EDBB328A /* DemoData.swift */; };
 		7C77A53DBF02006DA7A27C23 /* DymeCore in Frameworks */ = {isa = PBXBuildFile; productRef = A9A62D89466BF54FA8D410D5 /* DymeCore */; };
 		7F004254688D86C2A973A218 /* SelectionStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE4692838D02195863EA125E /* SelectionStore.swift */; };
 		80BD1BE36A0ECDD4674C4BF8 /* ShareToDyme.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = FA3C03B6A63B2A2EFC97200A /* ShareToDyme.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
@@ -109,6 +110,7 @@
 		231B29F8179961547AE440CF /* Scholarly.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Scholarly.swift; sourceTree = "<group>"; };
 		347ABC77FC853BE9F205A72C /* ShareToDyme.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = ShareToDyme.entitlements; sourceTree = "<group>"; };
 		3D9FC3146C025CD58062DBAB /* ShieldConfiguration.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = ShieldConfiguration.entitlements; sourceTree = "<group>"; };
+		3FE25300CED72342EDBB328A /* DemoData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DemoData.swift; sourceTree = "<group>"; };
 		4053E621A52E062DABC5C368 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		454535E8862177CE933BF045 /* ShieldAction.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = ShieldAction.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		4ABAD694735900CD9697C1BC /* Dyme.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Dyme.entitlements; sourceTree = "<group>"; };
@@ -298,6 +300,7 @@
 			isa = PBXGroup;
 			children = (
 				94ADEDAF828D3CBC5750AB10 /* AppModel.swift */,
+				3FE25300CED72342EDBB328A /* DemoData.swift */,
 				4ABAD694735900CD9697C1BC /* Dyme.entitlements */,
 				E615B926FDEA198A505BAEF5 /* DymeApp.swift */,
 				1BC083D8698B953CE354C6B1 /* Info.plist */,
@@ -487,6 +490,7 @@
 				BA6E5FBDB52E5EC5A7B33C0C /* ActivityMonitor.swift in Sources */,
 				B5F955289BA4916E6B094EE0 /* AppModel.swift in Sources */,
 				E6C25460E54B3D83377A0826 /* CalendarView.swift in Sources */,
+				67D5300AC5D77FD49A77E4F0 /* DemoData.swift in Sources */,
 				C373BAC93CC4D2DB240314E5 /* DymeApp.swift in Sources */,
 				002CF46B36112CAC0DEF1156 /* HomeView.swift in Sources */,
 				ADFDC22ED489B5FD47BA956F /* MonitorEvents.swift in Sources */,
@@ -679,7 +683,6 @@
 				COPY_PHASE_STRIP = NO;
 				CURRENT_PROJECT_VERSION = 1;
 				DEBUG_INFORMATION_FORMAT = dwarf;
-				DEVELOPMENT_TEAM = "";
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
@@ -779,7 +782,6 @@
 				COPY_PHASE_STRIP = NO;
 				CURRENT_PROJECT_VERSION = 1;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
-				DEVELOPMENT_TEAM = "";
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu11;

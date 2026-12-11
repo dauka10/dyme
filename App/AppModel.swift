@@ -28,6 +28,9 @@ final class AppModel: ObservableObject {
         controller = FocusSessionController(system: system)
         controller.applyShield = { ShieldManager.applyShield() }
         controller.removeShield = { ShieldManager.removeShield() }
+        #if DEBUG
+        DemoData.seedIfRequested(system: system)
+        #endif
         goal = GoalStore.load()
         refresh()
     }

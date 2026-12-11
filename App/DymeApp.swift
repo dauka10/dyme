@@ -18,17 +18,19 @@ struct DymeApp: App {
 
 struct RootView: View {
     @EnvironmentObject var model: AppModel
+    // `-tab N` launch argument (debug/screenshots) picks the starting tab.
+    @State private var tab = UserDefaults.standard.integer(forKey: "tab")
 
     var body: some View {
-        TabView {
+        TabView(selection: $tab) {
             NavigationStack { HomeView() }
-                .tabItem { Label("Today", systemImage: "target") }
+                .tabItem { Label("Today", systemImage: "target") }.tag(0)
             NavigationStack { CalendarView() }
-                .tabItem { Label("Calendar", systemImage: "calendar") }
+                .tabItem { Label("Calendar", systemImage: "calendar") }.tag(1)
             NavigationStack { ReaderLibraryView() }
-                .tabItem { Label("Read", systemImage: "doc.text.magnifyingglass") }
+                .tabItem { Label("Read", systemImage: "doc.text.magnifyingglass") }.tag(2)
             NavigationStack { SettingsView() }
-                .tabItem { Label("Setup", systemImage: "gearshape") }
+                .tabItem { Label("Setup", systemImage: "gearshape") }.tag(3)
         }
         .alert(model.message ?? "", isPresented: Binding(
             get: { model.message != nil }, set: { if !$0 { model.message = nil } }
