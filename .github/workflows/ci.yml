@@ -1,0 +1,77 @@
+# Runs on every push to main and every pull request:
+#   1. DymeCore unit tests (evaluation engine, NFC tags, scholarly verification)
+#   2. Checks Dyme.xcodeproj is in sync with project.yml
+#   3. Builds the app + all extensions for the iOS simulator (no signing needed)
+#
+# macOS minutes are billed at 10x on private repos, so this is one job with a timeout,
+# superseded runs are cancelled, and docs-only changes are skipped.
+name: CI
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["**.md", "docs/**"]
+  pull_request:
+    paths-ignore: ["**.md", "docs/**"]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  XCODEGEN_VERSION: "2.45.4" # keep equal to your local `xcodegen --version`, or the sync check flaps
+
+jobs:
+  test-and-build:
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Toolchain
+        run: |
+          xcodebuild -version
+          swift --version
+
+      - name: DymeCore tests
+        working-directory: Packages/DymeCore
+        run: swift test --parallel
+
+      - name: Install XcodeGen ${{ env.XCODEGEN_VERSION }}
+        run: |
+          curl -sSL -o "$RUNNER_TEMP/xcodegen.zip" \
+            "https://github.com/yonaskolb/XcodeGen/releases/download/${XCODEGEN_VERSION}/xcodegen.zip"
+          unzip -q "$RUNNER_TEMP/xcodegen.zip" -d "$RUNNER_TEMP/xcodegen"
+          echo "$RUNNER_TEMP/xcodegen/xcodegen/bin" >> "$GITHUB_PATH"
+
+      - name: Xcode project matches project.yml
+        run: |
+          xcodegen generate --quiet
+          if ! git diff --quiet -- Dyme.xcodeproj; then
+            echo "::error::Dyme.xcodeproj is out of date. Run 'xcodegen generate' and commit the result."
+            git diff --stat -- Dyme.xcodeproj
+            exit 1
+          fi
+
+      - name: Build app for simulator
+        run: |
+          set -o pipefail
+          xcodebuild build \
+            -project Dyme.xcodeproj -scheme Dyme \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath "$RUNNER_TEMP/dd" \
+            CODE_SIGNING_ALLOWED=NO \
+            | tee "$RUNNER_TEMP/build.log" | grep -E "error:|warning: .*(App|Extensions|Shared)/|BUILD (SUCCEEDED|FAILED)" || true
+          grep -q "BUILD SUCCEEDED" "$RUNNER_TEMP/build.log"
+
+      - name: Upload build log on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log
+          path: ${{ runner.temp }}/build.log
+          retention-days: 7

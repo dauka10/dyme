@@ -22,7 +22,7 @@
 	<array>
 		<dict>
 			<key>CFBundleURLName</key>
-			<string>com.dyme.focus.tag</string>
+			<string>$(DYME_BUNDLE_ID).tag</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
 				<string>dyme</string>
@@ -31,6 +31,8 @@
 	</array>
 	<key>CFBundleVersion</key>
 	<string>1</string>
+	<key>DymeAppGroup</key>
+	<string>$(DYME_APP_GROUP)</string>
 	<key>NFCReaderUsageDescription</key>
 	<string>Dyme reads your sticker to start and end focus sessions.</string>
 	<key>OpenAlexAPIKey</key>

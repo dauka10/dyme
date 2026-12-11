@@ -40,3 +40,7 @@ hasn't indexed it yet: Crossref (DOIs) or the arXiv API (arXiv IDs) → OpenAlex
 "withdrawn" comments), retraction notices and misses count as *unverified* (×0.7 reading credit). Works keyless; optional key: copy
 `Config/Secrets.example.xcconfig` → `Config/Secrets.xcconfig`. OpenAlex's rule is "one app, one key": every install
 shares the key's $1/day budget, so put a proxy in front before scaling.
+
+## CI / TestFlight
+GitHub Actions runs tests + a simulator build on every push and PR; tags `v*` ship to TestFlight.
+Setup and secrets: [docs/SHIPPING.md](docs/SHIPPING.md).

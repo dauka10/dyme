@@ -1,4 +1,9 @@
 // Shared build settings. Secrets live in Secrets.xcconfig (gitignored), which overrides the empty default.
 // Copy Secrets.example.xcconfig → Secrets.xcconfig and fill in your key.
 OPENALEX_API_KEY =
+
+// Bundle ID root for the app; extensions append .ShieldAction etc. Must be unique on Apple's side,
+// so change it to a reverse-DNS name you own. CI overrides it with the DYME_BUNDLE_ID repo variable.
+DYME_BUNDLE_ID = com.dyme.focus
+DYME_APP_GROUP = group.$(DYME_BUNDLE_ID)
 #include? "Secrets.xcconfig"

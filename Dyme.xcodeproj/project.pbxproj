@@ -586,7 +586,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.dyme.focus;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(DYME_BUNDLE_ID)";
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = 1;
 			};
@@ -602,7 +602,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.dyme.focus.DeviceActivityMonitor;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(DYME_BUNDLE_ID).DeviceActivityMonitor";
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
@@ -618,7 +618,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.dyme.focus.ShieldConfiguration;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(DYME_BUNDLE_ID).ShieldConfiguration";
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
@@ -635,7 +635,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.dyme.focus;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(DYME_BUNDLE_ID)";
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = 1;
 			};
@@ -719,7 +719,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.dyme.focus.ShieldConfiguration;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(DYME_BUNDLE_ID).ShieldConfiguration";
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
@@ -735,7 +735,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.dyme.focus.ShareToDyme;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(DYME_BUNDLE_ID).ShareToDyme";
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
@@ -812,7 +812,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.dyme.focus.ShareToDyme;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(DYME_BUNDLE_ID).ShareToDyme";
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
@@ -828,7 +828,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.dyme.focus.ShieldAction;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(DYME_BUNDLE_ID).ShieldAction";
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
@@ -844,7 +844,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.dyme.focus.ShieldAction;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(DYME_BUNDLE_ID).ShieldAction";
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
@@ -860,7 +860,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.dyme.focus.DeviceActivityMonitor;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(DYME_BUNDLE_ID).DeviceActivityMonitor";
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
