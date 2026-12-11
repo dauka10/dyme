@@ -9,32 +9,47 @@
 /* Begin PBXBuildFile section */
 		002CF46B36112CAC0DEF1156 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2E7176E1E0AD996072D160B /* HomeView.swift */; };
 		0528B1E4D23365B674AB989F /* ShieldManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0769F04EE1F2CA5A09E6ACF /* ShieldManager.swift */; };
+		057C58DD35A59102F3AF303C /* PaperViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = E59E5F67DE78577E154229F2 /* PaperViews.swift */; };
+		122C3405B9A30CBC671E65EF /* Scholarly.swift in Sources */ = {isa = PBXBuildFile; fileRef = 231B29F8179961547AE440CF /* Scholarly.swift */; };
 		1D034408FEA0A4A83DBD86D3 /* MonitorEvents.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC53955FB9F4C68B72343B34 /* MonitorEvents.swift */; };
 		23EB693F44270CDC49E4B1D2 /* ShieldActionExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 126FCEB920D6E7141EF9ACBA /* ShieldActionExtension.swift */; };
+		2B3A32D114249665C1D2679C /* ShareViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9440AAA08E8271383107148E /* ShareViewController.swift */; };
 		2CD6A2F4C10A69900E33748F /* ShieldConfigurationExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC80000FE8DD55EE50F2F455 /* ShieldConfigurationExtension.swift */; };
 		34AA055618FD244F23E4514F /* DeviceActivityMonitorExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = B822CE17EA87853F36E0C003 /* DeviceActivityMonitorExtension.swift */; };
+		388CDD0F6E15882D1F2964BD /* PaperViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = E59E5F67DE78577E154229F2 /* PaperViews.swift */; };
+		4A3486532668BFFB20A3BD8A /* PaperViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = E59E5F67DE78577E154229F2 /* PaperViews.swift */; };
+		4B97A1F138723C80BE5FFAD8 /* PaperViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = E59E5F67DE78577E154229F2 /* PaperViews.swift */; };
+		514AADA159D6BB9CA014AAF6 /* Scholarly.swift in Sources */ = {isa = PBXBuildFile; fileRef = 231B29F8179961547AE440CF /* Scholarly.swift */; };
 		519D5700FA2F202860CB0E32 /* SelectionStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE4692838D02195863EA125E /* SelectionStore.swift */; };
 		5727EF5B88BEA6D9B611A37B /* SelectionStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE4692838D02195863EA125E /* SelectionStore.swift */; };
 		7C77A53DBF02006DA7A27C23 /* DymeCore in Frameworks */ = {isa = PBXBuildFile; productRef = A9A62D89466BF54FA8D410D5 /* DymeCore */; };
 		7F004254688D86C2A973A218 /* SelectionStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE4692838D02195863EA125E /* SelectionStore.swift */; };
+		80BD1BE36A0ECDD4674C4BF8 /* ShareToDyme.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = FA3C03B6A63B2A2EFC97200A /* ShareToDyme.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		8679B288D4E5030F16D6BAA7 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C98249815571523831C642D /* SettingsView.swift */; };
 		87F87E8223A4415653790FC6 /* DeviceActivityMonitorExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = EBDA5BF59944B59169FACBFC /* DeviceActivityMonitorExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		8AB374B4BE7869673ADFD0EE /* ShieldAction.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 454535E8862177CE933BF045 /* ShieldAction.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		91125BB61BA77408D88CA1B9 /* MonitorEvents.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC53955FB9F4C68B72343B34 /* MonitorEvents.swift */; };
 		95292C30BD79FB0B7BE0EEBF /* TagSecret.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6D8946704FB64C817B6F0B1 /* TagSecret.swift */; };
 		A821EFCBB6CBC72E0617619E /* ReaderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F29C0DDB92884EA3190D0DD /* ReaderView.swift */; };
+		A9B268211A380A4FA5118C77 /* Scholarly.swift in Sources */ = {isa = PBXBuildFile; fileRef = 231B29F8179961547AE440CF /* Scholarly.swift */; };
 		AA5C9D79FBEFAFB0F70AC06A /* ShieldConfiguration.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 1CD1472F77D75BFD49AD6887 /* ShieldConfiguration.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		AC7F1A6820520C22F334180E /* DymeCore in Frameworks */ = {isa = PBXBuildFile; productRef = B68417466ECC6E9917DBEDBD /* DymeCore */; };
 		ADFDC22ED489B5FD47BA956F /* MonitorEvents.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC53955FB9F4C68B72343B34 /* MonitorEvents.swift */; };
 		AE62D5E2162E429834523A65 /* NFCService.swift in Sources */ = {isa = PBXBuildFile; fileRef = C51D395214FAFD8788E40779 /* NFCService.swift */; };
+		AEE4D62BD3BC63DD2DFC7C2D /* Scholarly.swift in Sources */ = {isa = PBXBuildFile; fileRef = 231B29F8179961547AE440CF /* Scholarly.swift */; };
 		B1B4BEF81F34242375BFA4ED /* MonitorEvents.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC53955FB9F4C68B72343B34 /* MonitorEvents.swift */; };
 		B5F955289BA4916E6B094EE0 /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 94ADEDAF828D3CBC5750AB10 /* AppModel.swift */; };
 		BA6C6256560ECD2F1096898E /* DymeCore in Frameworks */ = {isa = PBXBuildFile; productRef = 8B84CAFA8D52329174CC62BD /* DymeCore */; };
 		BA6E5FBDB52E5EC5A7B33C0C /* ActivityMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = E88A8CED4181BA42600C1AC3 /* ActivityMonitor.swift */; };
+		BF814ED36753827CB3610D5C /* SelectionStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE4692838D02195863EA125E /* SelectionStore.swift */; };
 		C373BAC93CC4D2DB240314E5 /* DymeApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = E615B926FDEA198A505BAEF5 /* DymeApp.swift */; };
 		C860C2AF961706BDD9DA289A /* SelectionStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE4692838D02195863EA125E /* SelectionStore.swift */; };
 		D140A65AC4AE6D216C5552AA /* DymeCore in Frameworks */ = {isa = PBXBuildFile; productRef = 7AE8CCB6C46DF808E8F38075 /* DymeCore */; };
+		DBBF55328134DBB7A32CA326 /* DymeCore in Frameworks */ = {isa = PBXBuildFile; productRef = DD18A77EAFC905F2C7F28B60 /* DymeCore */; };
+		DFF3F70DB02DC01D6F10977D /* PaperViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = E59E5F67DE78577E154229F2 /* PaperViews.swift */; };
+		E655779855BC39A0EC4A71C9 /* Scholarly.swift in Sources */ = {isa = PBXBuildFile; fileRef = 231B29F8179961547AE440CF /* Scholarly.swift */; };
 		E6C25460E54B3D83377A0826 /* CalendarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B92F4BD98E29E70F967DCEB /* CalendarView.swift */; };
+		E986400A068CCE4B021C39A7 /* MonitorEvents.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC53955FB9F4C68B72343B34 /* MonitorEvents.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -59,6 +74,13 @@
 			remoteGlobalIDString = F76EED545F9EA5ABDAAB0CBB;
 			remoteInfo = ShieldAction;
 		};
+		8F6B0F2029E305424707E3F0 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 057F4BD1D744C568C535DDA6 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 0DDCEE323D636037ED597E0A;
+			remoteInfo = ShareToDyme;
+		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
@@ -71,6 +93,7 @@
 				AA5C9D79FBEFAFB0F70AC06A /* ShieldConfiguration.appex in Embed Foundation Extensions */,
 				8AB374B4BE7869673ADFD0EE /* ShieldAction.appex in Embed Foundation Extensions */,
 				87F87E8223A4415653790FC6 /* DeviceActivityMonitorExtension.appex in Embed Foundation Extensions */,
+				80BD1BE36A0ECDD4674C4BF8 /* ShareToDyme.appex in Embed Foundation Extensions */,
 			);
 			name = "Embed Foundation Extensions";
 			runOnlyForDeploymentPostprocessing = 0;
@@ -81,14 +104,19 @@
 		126FCEB920D6E7141EF9ACBA /* ShieldActionExtension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShieldActionExtension.swift; sourceTree = "<group>"; };
 		1B92F4BD98E29E70F967DCEB /* CalendarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarView.swift; sourceTree = "<group>"; };
 		1BC083D8698B953CE354C6B1 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		1C610D62EFA423D1591679BC /* Base.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Base.xcconfig; sourceTree = "<group>"; };
 		1CD1472F77D75BFD49AD6887 /* ShieldConfiguration.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = ShieldConfiguration.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		231B29F8179961547AE440CF /* Scholarly.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Scholarly.swift; sourceTree = "<group>"; };
+		347ABC77FC853BE9F205A72C /* ShareToDyme.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = ShareToDyme.entitlements; sourceTree = "<group>"; };
 		3D9FC3146C025CD58062DBAB /* ShieldConfiguration.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = ShieldConfiguration.entitlements; sourceTree = "<group>"; };
+		4053E621A52E062DABC5C368 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		454535E8862177CE933BF045 /* ShieldAction.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = ShieldAction.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		4ABAD694735900CD9697C1BC /* Dyme.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Dyme.entitlements; sourceTree = "<group>"; };
 		4C98249815571523831C642D /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		698927D0AFA12C94FB294F74 /* ShieldAction.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = ShieldAction.entitlements; sourceTree = "<group>"; };
 		751431D05DA2EC1C97A07AD5 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		77B033C4F2A14D1EB3218175 /* Dyme.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Dyme.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		9440AAA08E8271383107148E /* ShareViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareViewController.swift; sourceTree = "<group>"; };
 		94ADEDAF828D3CBC5750AB10 /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
 		9F29C0DDB92884EA3190D0DD /* ReaderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReaderView.swift; sourceTree = "<group>"; };
 		B6D8946704FB64C817B6F0B1 /* TagSecret.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TagSecret.swift; sourceTree = "<group>"; };
@@ -100,11 +128,13 @@
 		D6325A8AFD8BB010A4723A3F /* DeviceActivityMonitor.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = DeviceActivityMonitor.entitlements; sourceTree = "<group>"; };
 		DE4692838D02195863EA125E /* SelectionStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelectionStore.swift; sourceTree = "<group>"; };
 		E2E7176E1E0AD996072D160B /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		E59E5F67DE78577E154229F2 /* PaperViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaperViews.swift; sourceTree = "<group>"; };
 		E615B926FDEA198A505BAEF5 /* DymeApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DymeApp.swift; sourceTree = "<group>"; };
 		E88A8CED4181BA42600C1AC3 /* ActivityMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivityMonitor.swift; sourceTree = "<group>"; };
 		EBDA5BF59944B59169FACBFC /* DeviceActivityMonitorExtension.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = DeviceActivityMonitorExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		EC53955FB9F4C68B72343B34 /* MonitorEvents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MonitorEvents.swift; sourceTree = "<group>"; };
 		F1FF0FB8A5FBC383561707C2 /* DymeCore */ = {isa = PBXFileReference; lastKnownFileType = folder; name = DymeCore; path = Packages/DymeCore; sourceTree = SOURCE_ROOT; };
+		FA3C03B6A63B2A2EFC97200A /* ShareToDyme.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = ShareToDyme.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		FFE9A4BBFB4789BE6B88DE6F /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -122,6 +152,14 @@
 			buildActionMask = 2147483647;
 			files = (
 				7C77A53DBF02006DA7A27C23 /* DymeCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		61C75C742F46E9DB9C778CCD /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DBBF55328134DBB7A32CA326 /* DymeCore in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -158,6 +196,7 @@
 			isa = PBXGroup;
 			children = (
 				001C0B60330FF3AF68C2A2BB /* DeviceActivityMonitor */,
+				7263C6F1BCE628A9F251C9BF /* ShareToDyme */,
 				8BB47E9F4D129C8F6D880F13 /* ShieldAction */,
 				8EFA91BE93602A45ED30FB44 /* ShieldConfiguration */,
 			);
@@ -183,6 +222,24 @@
 			path = Services;
 			sourceTree = "<group>";
 		};
+		4A24F3D71C9472B1349A276F /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				1C610D62EFA423D1591679BC /* Base.xcconfig */,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
+		7263C6F1BCE628A9F251C9BF /* ShareToDyme */ = {
+			isa = PBXGroup;
+			children = (
+				4053E621A52E062DABC5C368 /* Info.plist */,
+				347ABC77FC853BE9F205A72C /* ShareToDyme.entitlements */,
+				9440AAA08E8271383107148E /* ShareViewController.swift */,
+			);
+			path = ShareToDyme;
+			sourceTree = "<group>";
+		};
 		8BB47E9F4D129C8F6D880F13 /* ShieldAction */ = {
 			isa = PBXGroup;
 			children = (
@@ -198,6 +255,7 @@
 			children = (
 				EBDA5BF59944B59169FACBFC /* DeviceActivityMonitorExtension.appex */,
 				77B033C4F2A14D1EB3218175 /* Dyme.app */,
+				FA3C03B6A63B2A2EFC97200A /* ShareToDyme.appex */,
 				454535E8862177CE933BF045 /* ShieldAction.appex */,
 				1CD1472F77D75BFD49AD6887 /* ShieldConfiguration.appex */,
 			);
@@ -229,6 +287,8 @@
 			isa = PBXGroup;
 			children = (
 				EC53955FB9F4C68B72343B34 /* MonitorEvents.swift */,
+				E59E5F67DE78577E154229F2 /* PaperViews.swift */,
+				231B29F8179961547AE440CF /* Scholarly.swift */,
 				DE4692838D02195863EA125E /* SelectionStore.swift */,
 			);
 			path = Shared;
@@ -251,6 +311,7 @@
 			isa = PBXGroup;
 			children = (
 				FBDCE2C2ED55924FCF1E2C8E /* App */,
+				4A24F3D71C9472B1349A276F /* Config */,
 				09112AA60DBD12964BF53335 /* Extensions */,
 				443F33E276341AAFDFC98AA5 /* Packages */,
 				D30DA38ECC350836A5334242 /* Shared */,
@@ -261,6 +322,25 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		0DDCEE323D636037ED597E0A /* ShareToDyme */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 28875D65DC32E3CDFCD97698 /* Build configuration list for PBXNativeTarget "ShareToDyme" */;
+			buildPhases = (
+				AE07991D5F217F51A5F2DE40 /* Sources */,
+				61C75C742F46E9DB9C778CCD /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ShareToDyme;
+			packageProductDependencies = (
+				DD18A77EAFC905F2C7F28B60 /* DymeCore */,
+			);
+			productName = ShareToDyme;
+			productReference = FA3C03B6A63B2A2EFC97200A /* ShareToDyme.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 		4587700F52D3D0BBFD17468E /* ShieldConfiguration */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = D394739F0B66F71BD5259615 /* Build configuration list for PBXNativeTarget "ShieldConfiguration" */;
@@ -313,6 +393,7 @@
 				D31C85B902C73B07C39E967A /* PBXTargetDependency */,
 				A83C9B217DCDAB8AF5E55C55 /* PBXTargetDependency */,
 				78ADC6B62A1AD9A127D65299 /* PBXTargetDependency */,
+				B1D545FF7F6B6BD75E341B44 /* PBXTargetDependency */,
 			);
 			name = Dyme;
 			packageProductDependencies = (
@@ -350,6 +431,10 @@
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 1430;
 				TargetAttributes = {
+					0DDCEE323D636037ED597E0A = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
 					4587700F52D3D0BBFD17468E = {
 						DevelopmentTeam = "";
 						ProvisioningStyle = Automatic;
@@ -387,6 +472,7 @@
 			targets = (
 				563B3AB491A18DC85938691F /* DeviceActivityMonitorExtension */,
 				5F56077B16610B139A7800A4 /* Dyme */,
+				0DDCEE323D636037ED597E0A /* ShareToDyme */,
 				F76EED545F9EA5ABDAAB0CBB /* ShieldAction */,
 				4587700F52D3D0BBFD17468E /* ShieldConfiguration */,
 			);
@@ -405,7 +491,9 @@
 				002CF46B36112CAC0DEF1156 /* HomeView.swift in Sources */,
 				ADFDC22ED489B5FD47BA956F /* MonitorEvents.swift in Sources */,
 				AE62D5E2162E429834523A65 /* NFCService.swift in Sources */,
+				4B97A1F138723C80BE5FFAD8 /* PaperViews.swift in Sources */,
 				A821EFCBB6CBC72E0617619E /* ReaderView.swift in Sources */,
+				122C3405B9A30CBC671E65EF /* Scholarly.swift in Sources */,
 				7F004254688D86C2A973A218 /* SelectionStore.swift in Sources */,
 				8679B288D4E5030F16D6BAA7 /* SettingsView.swift in Sources */,
 				0528B1E4D23365B674AB989F /* ShieldManager.swift in Sources */,
@@ -418,6 +506,8 @@
 			buildActionMask = 2147483647;
 			files = (
 				B1B4BEF81F34242375BFA4ED /* MonitorEvents.swift in Sources */,
+				4A3486532668BFFB20A3BD8A /* PaperViews.swift in Sources */,
+				A9B268211A380A4FA5118C77 /* Scholarly.swift in Sources */,
 				5727EF5B88BEA6D9B611A37B /* SelectionStore.swift in Sources */,
 				2CD6A2F4C10A69900E33748F /* ShieldConfigurationExtension.swift in Sources */,
 			);
@@ -428,6 +518,8 @@
 			buildActionMask = 2147483647;
 			files = (
 				1D034408FEA0A4A83DBD86D3 /* MonitorEvents.swift in Sources */,
+				388CDD0F6E15882D1F2964BD /* PaperViews.swift in Sources */,
+				E655779855BC39A0EC4A71C9 /* Scholarly.swift in Sources */,
 				519D5700FA2F202860CB0E32 /* SelectionStore.swift in Sources */,
 				23EB693F44270CDC49E4B1D2 /* ShieldActionExtension.swift in Sources */,
 			);
@@ -439,7 +531,21 @@
 			files = (
 				34AA055618FD244F23E4514F /* DeviceActivityMonitorExtension.swift in Sources */,
 				91125BB61BA77408D88CA1B9 /* MonitorEvents.swift in Sources */,
+				057C58DD35A59102F3AF303C /* PaperViews.swift in Sources */,
+				514AADA159D6BB9CA014AAF6 /* Scholarly.swift in Sources */,
 				C860C2AF961706BDD9DA289A /* SelectionStore.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AE07991D5F217F51A5F2DE40 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E986400A068CCE4B021C39A7 /* MonitorEvents.swift in Sources */,
+				DFF3F70DB02DC01D6F10977D /* PaperViews.swift in Sources */,
+				AEE4D62BD3BC63DD2DFC7C2D /* Scholarly.swift in Sources */,
+				BF814ED36753827CB3610D5C /* SelectionStore.swift in Sources */,
+				2B3A32D114249665C1D2679C /* ShareViewController.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -455,6 +561,11 @@
 			isa = PBXTargetDependency;
 			target = F76EED545F9EA5ABDAAB0CBB /* ShieldAction */;
 			targetProxy = 7E03E2444BF4DF5E9EA69663 /* PBXContainerItemProxy */;
+		};
+		B1D545FF7F6B6BD75E341B44 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 0DDCEE323D636037ED597E0A /* ShareToDyme */;
+			targetProxy = 8F6B0F2029E305424707E3F0 /* PBXContainerItemProxy */;
 		};
 		D31C85B902C73B07C39E967A /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
@@ -532,6 +643,7 @@
 		};
 		7668AC9B3193268A54577B9A /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 1C610D62EFA423D1591679BC /* Base.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ANALYZER_NONNULL = YES;
@@ -613,8 +725,25 @@
 			};
 			name = Release;
 		};
+		84C8B47EFA30FB81D224161E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Extensions/ShareToDyme/ShareToDyme.entitlements;
+				INFOPLIST_FILE = Extensions/ShareToDyme/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.dyme.focus.ShareToDyme;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
 		AEE2F13A763766FFDB4C398A /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 1C610D62EFA423D1591679BC /* Base.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ANALYZER_NONNULL = YES;
@@ -670,6 +799,22 @@
 				SWIFT_COMPILATION_MODE = wholemodule;
 				SWIFT_OPTIMIZATION_LEVEL = "-O";
 				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		AF35C06ACE511E914A3D098F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Extensions/ShareToDyme/ShareToDyme.entitlements;
+				INFOPLIST_FILE = Extensions/ShareToDyme/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.dyme.focus.ShareToDyme;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Release;
 		};
@@ -733,6 +878,15 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
 		};
+		28875D65DC32E3CDFCD97698 /* Build configuration list for PBXNativeTarget "ShareToDyme" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				84C8B47EFA30FB81D224161E /* Debug */,
+				AF35C06ACE511E914A3D098F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
 		35F1B499D7787ED0AA21689F /* Build configuration list for PBXNativeTarget "Dyme" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
@@ -792,6 +946,10 @@
 			productName = DymeCore;
 		};
 		B68417466ECC6E9917DBEDBD /* DymeCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = DymeCore;
+		};
+		DD18A77EAFC905F2C7F28B60 /* DymeCore */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = DymeCore;
 		};

@@ -10,6 +10,10 @@ packages:
   DymeCore:
     path: Packages/DymeCore
 
+configFiles:
+  Debug: Config/Base.xcconfig
+  Release: Config/Base.xcconfig
+
 settings:
   base:
     SWIFT_VERSION: "5.0"
@@ -28,6 +32,7 @@ targets:
       - target: ShieldConfiguration
       - target: ShieldAction
       - target: DeviceActivityMonitorExtension
+      - target: ShareToDyme
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.dyme.focus
@@ -38,6 +43,7 @@ targets:
         CFBundleDisplayName: Dyme
         UILaunchScreen: {}
         NFCReaderUsageDescription: Dyme reads your sticker to start and end focus sessions.
+        OpenAlexAPIKey: $(OPENALEX_API_KEY)
         CFBundleURLTypes:
           - CFBundleURLName: com.dyme.focus.tag
             CFBundleURLSchemes: [dyme]
@@ -113,4 +119,32 @@ targets:
       path: Extensions/DeviceActivityMonitor/DeviceActivityMonitor.entitlements
       properties:
         com.apple.developer.family-controls: true
+        com.apple.security.application-groups: [group.com.dyme.focus]
+
+  ShareToDyme:
+    type: app-extension
+    platform: iOS
+    sources: [Extensions/ShareToDyme, Shared]
+    dependencies:
+      - package: DymeCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.dyme.focus.ShareToDyme
+    info:
+      path: Extensions/ShareToDyme/Info.plist
+      properties:
+        CFBundleDisplayName: Dyme
+        OpenAlexAPIKey: $(OPENALEX_API_KEY)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.share-services
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).ShareViewController
+          NSExtensionAttributes:
+            NSExtensionActivationRule:
+              NSExtensionActivationSupportsWebURLWithMaxCount: 1
+              NSExtensionActivationSupportsWebPageWithMaxCount: 1
+              NSExtensionActivationSupportsFileWithMaxCount: 1
+              NSExtensionActivationSupportsText: true
+    entitlements:
+      path: Extensions/ShareToDyme/ShareToDyme.entitlements
+      properties:
         com.apple.security.application-groups: [group.com.dyme.focus]

@@ -104,6 +104,70 @@ final class AppModel: ObservableObject {
         refresh()
     }
 
+    // MARK: Reading inbox (fed by the share extension)
+
+    @Published var inbox: [InboxItem] = []
+    private let readingInbox = ReadingInbox()
+
+    func reloadInbox() { inbox = readingInbox.items() }
+
+    func inboxFileURL(_ name: String) -> URL { readingInbox.fileURL(name) }
+
+    func removeInboxItem(_ item: InboxItem) {
+        try? readingInbox.remove(id: item.id)
+        reloadInbox()
+    }
+
+    /// Copy a PDF from Files into the inbox, verify it, and return the stored item.
+    func importPDF(_ url: URL) async -> InboxItem? {
+        let accessing = url.startAccessingSecurityScopedResource()
+        defer { if accessing { url.stopAccessingSecurityScopedResource() } }
+        guard let name = try? readingInbox.importFile(at: url) else {
+            message = "Couldn't import that PDF."
+            return nil
+        }
+        let probe = PDFProbe(url: readingInbox.fileURL(name))
+        let verification = await Scholarly.verifier.verify(probe?.query ?? PaperQuery())
+        let item = InboxItem(title: probe?.title ?? url.deletingPathExtension().lastPathComponent,
+                             localFileName: name, verification: verification)
+        let saved = try? readingInbox.upsert(item)
+        reloadInbox()
+        return saved
+    }
+
+    /// Download the open-access PDF for an item that only has a URL (e.g. shared from arXiv).
+    func downloadPDF(for item: InboxItem) async -> InboxItem? {
+        guard let source = item.downloadablePDF else {
+            message = "No open-access PDF found. Add the file from Files instead."
+            return nil
+        }
+        do {
+            let (data, _) = try await URLSession.shared.data(from: source)
+            var updated = item
+            updated.localFileName = try readingInbox.storePDF(data)
+            let saved = try readingInbox.upsert(updated)
+            reloadInbox()
+            return saved
+        } catch ReadingInbox.InboxError.notAPDF {
+            message = "That link didn't return a PDF (it may be behind a paywall)."
+        } catch {
+            message = "Download failed: \(error.localizedDescription)"
+        }
+        return nil
+    }
+
+    func reverify(_ item: InboxItem) async {
+        var query = PaperQuery(url: item.sourceURL, title: item.title)
+        if let name = item.localFileName, let probe = PDFProbe(url: readingInbox.fileURL(name)) {
+            query.text = probe.leadingText
+            query.title = probe.title ?? item.title
+        }
+        var updated = item
+        updated.verification = await Scholarly.verifier.verify(query, useCache: false)
+        _ = try? readingInbox.upsert(updated)
+        reloadInbox()
+    }
+
     func refresh() {
         activeSession = controller.active
         if let goal { today = try? system.reevaluate(day: DayKey(Date()), goal: goal) }

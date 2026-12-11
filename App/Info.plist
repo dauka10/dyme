@@ -33,6 +33,8 @@
 	<string>1</string>
 	<key>NFCReaderUsageDescription</key>
 	<string>Dyme reads your sticker to start and end focus sessions.</string>
+	<key>OpenAlexAPIKey</key>
+	<string>$(OPENALEX_API_KEY)</string>
 	<key>UILaunchScreen</key>
 	<dict/>
 	<key>UISupportedInterfaceOrientations</key>

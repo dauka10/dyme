@@ -3,31 +3,102 @@ import PDFKit
 import UniformTypeIdentifiers
 import DymeCore
 
-/// The "PDF slit": a reader we own end-to-end, so reading time, pace and relevance are measurable.
+/// The reading list (fed by the share extension and file import) and the PDF reader.
+/// This is the "PDF slit": a reader we own end to end, so time, pace and relevance are measurable.
 struct ReaderLibraryView: View {
+    @EnvironmentObject var model: AppModel
     @State private var importing = false
-    @State private var openURL: URL?
+    @State private var opening: InboxItem?
+    @State private var busy: Set<UUID> = []
 
     var body: some View {
         List {
             Section {
                 Button { importing = true } label: { Label("Open a PDF", systemImage: "doc.badge.plus") }
             } footer: {
-                Text("Reading here counts toward your goal. Pace and relevance are checked on-device.")
+                Text("Tip: use Share → Dyme from Safari, arXiv or Files. Verified papers count fully toward your goal.")
             }
-            // TODO: arXiv / DOI import, verified via OpenAlex or Crossref → isVerifiedScholarly = true.
+
+            Section("Reading list") {
+                if model.inbox.isEmpty {
+                    Text("Nothing here yet.").foregroundStyle(.secondary)
+                }
+                ForEach(model.inbox) { item in
+                    Button { open(item) } label: { InboxRow(item: item, busy: busy.contains(item.id)) }
+                        .buttonStyle(.plain)
+                        .swipeActions {
+                            Button(role: .destructive) { model.removeInboxItem(item) } label: { Label("Delete", systemImage: "trash") }
+                            if !item.isVerified {
+                                Button { Task { await work(item) { await model.reverify(item) } } } label: {
+                                    Label("Re-check", systemImage: "arrow.clockwise")
+                                }.tint(.blue)
+                            }
+                        }
+                }
+            }
         }
         .navigationTitle("Read")
+        .refreshable { model.reloadInbox() }
+        .onAppear { model.reloadInbox() }
         .fileImporter(isPresented: $importing, allowedContentTypes: [.pdf]) { result in
-            openURL = try? result.get()
+            guard let url = try? result.get() else { return }
+            Task { if let item = await model.importPDF(url) { opening = item } }
         }
-        .fullScreenCover(item: $openURL) { url in ReaderView(url: url) }
+        .fullScreenCover(item: $opening) { item in
+            if let name = item.localFileName {
+                ReaderView(item: item, url: model.inboxFileURL(name))
+            }
+        }
+    }
+
+    private func open(_ item: InboxItem) {
+        if item.localFileName != nil { opening = item; return }
+        Task {
+            await work(item) {
+                if let updated = await model.downloadPDF(for: item) { opening = updated }
+            }
+        }
+    }
+
+    private func work(_ item: InboxItem, _ body: () async -> Void) async {
+        busy.insert(item.id)
+        await body()
+        busy.remove(item.id)
     }
 }
 
-extension URL: @retroactive Identifiable { public var id: String { absoluteString } }
+struct InboxRow: View {
+    let item: InboxItem
+    let busy: Bool
+
+    var body: some View {
+        HStack(alignment: .top) {
+            VStack(alignment: .leading, spacing: 4) {
+                Text(item.displayTitle).font(.body.weight(.medium)).lineLimit(2)
+                if let cite = item.verification?.paper?.shortCitation, !cite.isEmpty {
+                    Text(cite).font(.caption).foregroundStyle(.secondary)
+                }
+                VerificationBadge(result: item.verification)
+            }
+            Spacer()
+            if busy { ProgressView() }
+            else if item.localFileName == nil {
+                Image(systemName: item.downloadablePDF == nil ? "doc" : "arrow.down.circle")
+                    .foregroundStyle(.secondary)
+                    .accessibilityLabel(item.downloadablePDF == nil ? "No PDF" : "Download PDF")
+            }
+        }
+        .contentShape(Rectangle())
+    }
+}
+
+extension InboxItem {
+    /// Text used for goal relevance: verified title + abstract beats raw PDF text.
+    var relevanceSnippet: String? { verification?.paper?.relevanceText }
+}
 
 struct ReaderView: View {
+    let item: InboxItem
     let url: URL
     @EnvironmentObject var model: AppModel
     @Environment(\.dismiss) var dismiss
@@ -42,10 +113,15 @@ struct ReaderView: View {
                 tracker?.interaction(at: Date())
             }
             .ignoresSafeArea(edges: .bottom)
-            .navigationTitle(url.deletingPathExtension().lastPathComponent)
+            .navigationTitle(item.displayTitle)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) { Button("Done") { finish() } }
+                ToolbarItem(placement: .topBarLeading) {
+                    Image(systemName: item.isVerified ? "checkmark.seal.fill" : "questionmark.circle")
+                        .foregroundStyle(item.isVerified ? .green : .orange)
+                        .accessibilityLabel(item.isVerified ? "Verified paper" : "Unverified document")
+                }
             }
         }
         .onAppear(perform: start)
@@ -53,13 +129,9 @@ struct ReaderView: View {
     }
 
     private func start() {
-        let accessing = url.startAccessingSecurityScopedResource()
-        defer { if accessing { url.stopAccessingSecurityScopedResource() } }
-        let doc = PDFDocument(url: url)
-        let title = (doc?.documentAttributes?[PDFDocumentAttribute.titleAttribute] as? String)
-            ?? url.deletingPathExtension().lastPathComponent
-        let snippet = String((doc?.page(at: 0)?.string ?? "").prefix(1500))
-        tracker = ReadingTracker(documentTitle: title, documentSnippet: snippet, isVerifiedScholarly: false)
+        let snippet = item.relevanceSnippet ?? String((PDFProbe(url: url)?.leadingText ?? "").prefix(1500))
+        tracker = ReadingTracker(documentTitle: item.displayTitle, documentSnippet: snippet,
+                                 isVerifiedScholarly: item.isVerified)
     }
 
     private func finish() {
@@ -82,9 +154,7 @@ struct PDFKitView: UIViewRepresentable {
         let view = PDFView()
         view.autoScales = true
         view.displayMode = .singlePageContinuous
-        let accessing = url.startAccessingSecurityScopedResource()
         view.document = PDFDocument(url: url)
-        if accessing { url.stopAccessingSecurityScopedResource() }
 
         NotificationCenter.default.addObserver(
             context.coordinator, selector: #selector(Coordinator.pageChanged(_:)),
