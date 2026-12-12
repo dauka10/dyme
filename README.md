@@ -47,3 +47,4 @@ shares the key's $1/day budget, so put a proxy in front before scaling.
 ## CI / TestFlight
 GitHub Actions runs tests + a simulator build on every push and PR; tags `v*` ship to TestFlight.
 Setup and secrets: [docs/SHIPPING.md](docs/SHIPPING.md).
+Тестовое изменение от Мади
