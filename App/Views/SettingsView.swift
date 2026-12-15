@@ -3,8 +3,11 @@ import FamilyControls
 
 struct SettingsView: View {
     @EnvironmentObject var model: AppModel
+    @EnvironmentObject var behavior: BehaviorModel
     @State private var pickingDetours = false
     @State private var pickingAligned = false
+    @State private var classroomCode = ""
+    @State private var codeRejected = false
 
     var body: some View {
         List {
@@ -17,6 +20,23 @@ struct SettingsView: View {
             }
 
             Section {
+                if !HealthService.isAvailable {
+                    Text("Apple Health isn't available on this device.").foregroundStyle(.secondary)
+                } else if behavior.healthRequested {
+                    Label("Connected", systemImage: "heart.text.square")
+                    Text("To change what Dyme can read: Settings app → Health → Data Access & Devices → Dyme.")
+                        .font(.footnote).foregroundStyle(.secondary)
+                } else {
+                    Button("Connect Apple Health") { Task { await behavior.connectHealth() } }
+                }
+                NavigationLink("Daily goals") { BehaviorGoalsView() }
+            } header: {
+                Text("Apple Health")
+            } footer: {
+                Text("Calories, steps, exercise, sleep, and whether your watch was worn. Read on this iPhone only, to rate your day.")
+            }
+
+            Section {
                 Button("Choose detour apps (\(count(model.detourSelection)))") { pickingDetours = true }
                 Button("Choose goal-aligned apps (\(count(model.alignedSelection)))") { pickingAligned = true }
             } header: {
@@ -26,13 +46,46 @@ struct SettingsView: View {
             }
             .disabled(!model.authorized)
 
-            Section("Stickers") {
+            QRLocksSection()
+
+            Section {
                 Button("Pair a new sticker") { model.pairNewSticker() }
                     .disabled(!NFCService.isAvailable)
                 Text("\(model.tags.pairedTagIDs.count) paired").foregroundStyle(.secondary)
+            } header: {
+                Text("Personal stickers")
+            } footer: {
+                Text("Any blank NTAG213/215/216 sticker. Good for your own desk.")
+            }
+
+            Section {
+                if model.classroomConfigured {
+                    Label("Classroom stickers enabled", systemImage: "checkmark.seal")
+                    Button("Remove classroom code", role: .destructive) { model.removeClassroomCode() }
+                } else {
+                    TextField("dyme424:…:…", text: $classroomCode, axis: .vertical)
+                        .font(.footnote.monospaced())
+                        .textInputAutocapitalization(.never)
+                        .autocorrectionDisabled()
+                    Button("Save code") {
+                        codeRejected = !model.setClassroomCode(classroomCode)
+                        if !codeRejected { classroomCode = "" }
+                    }
+                    .disabled(classroomCode.isEmpty)
+                    if codeRejected {
+                        Text("That isn't a valid setup code.").foregroundStyle(.red).font(.footnote)
+                    }
+                }
+            } header: {
+                Text("Classroom stickers")
+            } footer: {
+                Text("NTAG 424 DNA stickers make a new signed code on every tap, so they can't be copied. Your teacher gives you the setup code.")
             }
         }
-        .navigationTitle("Setup")
+        .navigationTitle("Settings")
+        .alert(behavior.message ?? "", isPresented: Binding(
+            get: { behavior.message != nil }, set: { if !$0 { behavior.message = nil } }
+        )) { Button("OK", role: .cancel) {} }
         .familyActivityPicker(isPresented: $pickingDetours, selection: $model.detourSelection)
         .familyActivityPicker(isPresented: $pickingAligned, selection: $model.alignedSelection)
     }

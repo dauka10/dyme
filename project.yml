@@ -36,6 +36,9 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: $(DYME_BUNDLE_ID)
         TARGETED_DEVICE_FAMILY: "1"
+    scheme:
+      # Local StoreKit testing (7-day trial, yearly/monthly). Real prices live in App Store Connect.
+      storeKitConfiguration: Config/Dyme.storekit
     info:
       path: App/Info.plist
       properties:
@@ -43,6 +46,10 @@ targets:
         DymeAppGroup: $(DYME_APP_GROUP)
         UILaunchScreen: {}
         NFCReaderUsageDescription: Dyme reads your sticker to start and end focus sessions.
+        NSCameraUsageDescription: Dyme scans your block and unblock QR codes.
+        NSHealthShareUsageDescription: Dyme reads your activity, workouts and sleep to rate your day against your goals. Nothing leaves your iPhone.
+        # Groups leaderboard (CloudKit public database). Only day scores and streaks are stored.
+        DymeCloudContainer: $(DYME_CLOUD_CONTAINER)
         OpenAlexAPIKey: $(OPENALEX_API_KEY)
         CFBundleURLTypes:
           - CFBundleURLName: $(DYME_BUNDLE_ID).tag
@@ -54,6 +61,9 @@ targets:
         com.apple.developer.family-controls: true
         com.apple.security.application-groups: [$(DYME_APP_GROUP)]
         com.apple.developer.nfc.readersession.formats: [TAG]
+        com.apple.developer.healthkit: true
+        com.apple.developer.icloud-services: [CloudKit]
+        com.apple.developer.icloud-container-identifiers: [$(DYME_CLOUD_CONTAINER)]
 
   ShieldConfiguration:
     type: app-extension

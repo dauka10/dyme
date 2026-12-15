@@ -65,12 +65,50 @@ enum DemoData {
             Signal(timestamp: morning, kind: .detourUsage(minutes: 20, source: .deviceActivityThreshold)),
             Signal(timestamp: morning, kind: .shieldEncounter(resisted: true)),
             Signal(timestamp: morning, kind: .shieldEncounter(resisted: true)),
+            // Material for the day review: an afternoon scroll, a session cut short, one shield override.
+            Signal(timestamp: morning.addingTimeInterval(4 * 3600), kind: .detourUsage(minutes: 15, source: .deviceActivityThreshold)),
+            Signal(timestamp: morning.addingTimeInterval(4 * 3600 + 900), kind: .detourUsage(minutes: 15, source: .deviceActivityThreshold)),
+            Signal(timestamp: morning.addingTimeInterval(5 * 3600), kind: .focusSession(.init(
+                start: morning.addingTimeInterval(5 * 3600), end: morning.addingTimeInterval(5 * 3600 + 12 * 60),
+                plannedMinutes: 50, completed: false, tagID: "demo"))),
+            Signal(timestamp: morning.addingTimeInterval(5.5 * 3600), kind: .shieldEncounter(resisted: false)),
         ]
         todaySignals.forEach { try? system.log.append($0) }
         _ = try? system.reevaluate(day: DayKey(now), goal: goal)
 
         seedInbox()
         AppGroup.defaults.set(true, forKey: seededKey)
+    }
+
+    // MARK: Behaviour rating
+
+    private static let behaviorSeededKey = "dyme.demo.behavior.v1"
+
+    /// Goals + 20 rated days, so the Rating card, chart and "Why this rating?" have content.
+    static func seedBehaviorIfRequested(system: BehaviorSystem) {
+        guard isRequested, !AppGroup.defaults.bool(forKey: behaviorSeededKey) else { return }
+        system.store.goals = [.activeCalories(500), .focusMinutes(120), .limit(.userDetour, 60), .sleep(bedtimeHour: 23, hours: 8)]
+        let cal = Calendar.current
+        for offset in (1...20).reversed() {
+            guard let d = cal.date(byAdding: .day, value: -offset, to: Date()) else { continue }
+            let day = DayKey(d)
+            if offset == 6 { system.store.setKind(.sick, for: day) }
+            _ = try? system.evaluate(day: day, health: health(for: day), now: Date())
+        }
+        AppGroup.defaults.set(true, forKey: behaviorSeededKey)
+    }
+
+    /// Made-up but stable Health data: mostly active days, a lazy patch, a couple of late nights.
+    static func health(for day: DayKey) -> HealthSnapshot {
+        let n = Int(day.rawValue.suffix(2)) ?? 1  // day of month: stable across launches
+        let kcal = [620, 540, 180, 90, 450, 700, 560, 300, 510, 650][n % 10]
+        let bed = [22.8, 23.1, 25.5, 26, 23.4, 22.9, 23, 24.2, 23, 22.7][n % 10]
+        var hourly = (0..<24).map { (8...21).contains($0) ? 300.0 : 0 }
+        if kcal < 200 { for h in 13...20 { hourly[h] = 15 } }
+        return HealthSnapshot(activeCalories: Double(kcal), steps: Double(kcal * 14), exerciseMinutes: Double(kcal / 15),
+                              stepsByHour: hourly, wornHours: 15,
+                              // Tonight hasn't happened yet: like HealthKit, today has no sleep record.
+                              sleep: day == DayKey(Date()) ? nil : .init(bedtimeHour: bed, hours: bed > 25 ? 5.5 : 7.8))
     }
 
     private static func reading(at t: Date, minutes: Double) -> Signal {

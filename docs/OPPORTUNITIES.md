@@ -1,5 +1,7 @@
 # Dyme: Benefits, Slits, Dead Ends
 
+> **15 Dec 2026:** Dyme now targets **families** (parents buy a family plan, for their children and themselves), not schools or universities. Sections about institutions (1.3, the B2B2C line in 1.4) are kept as research only. See [FAMILY.md](FAMILY.md).
+
 Status: research draft, December 2026. Sources are listed inline and in the appendix. Anything not confirmed by a primary or near-primary source is marked **(unverified)**. Apple Developer Forum threads are developer reports, not official policy. Treat them as strong hints only.
 
 Dyme recap: an NFC tap starts or ends a Focus Session. The session shields "Detour" apps via FamilyControls, ManagedSettings and DeviceActivity, with ShieldConfiguration and ShieldAction extensions. A progress-only Evaluation engine scores each day against a user goal and stores the score in a calendar.
