@@ -14,7 +14,9 @@ Unsettled questions (what a child can switch off, what a parent may see, prices�
 
 ## Start here
 
-1. Your teammate will tell you their track ("I'm on track 3"). Read that track below; it is your brief.
+1. Your teammate will tell you their track ("I'm on track 3"). Read that track below; it is your brief. If they don't
+   name a track, ask which one. Don't start another track's work, and don't fill in an owner name: **Owner** is
+   blank on purpose.
 2. Follow `CONTRIBUTING.md`: branch from `main`, small PRs, CI green, one review. **Never commit to `main`.**
 3. Before you finish any change, run `(cd Packages/DymeCore && swift test)`. If you touched the app, also run
    `xcodegen generate` and a simulator build. Your teammate may not be a programmer: explain what you did in plain
@@ -39,7 +41,14 @@ Unsettled questions (what a child can switch off, what a parent may see, prices�
   devices (child → parent), send only what `docs/FAMILY.md` allows: the rating, the band, and reasons drawn from our own
   signals. Never use the CloudKit *public* database or the Groups leaderboard for children. Ask before adding any
   analytics, crash reporter or third-party SDK.
-- **No secrets in git.** Keys go in `Config/Secrets.xcconfig` (gitignored) or GitHub Secrets.
+- **No secrets in git.** Keys go in `Config/Secrets.xcconfig` (gitignored) or GitHub Secrets. No API keys, team IDs or
+  bundle IDs in shared files.
+- **Tests never call the network.** Use `StubHTTP` (see `ScholarlyTests.swift`).
+- **A focus session without a tag scores the same as a tagged one.** A session started from a button or another
+  device (`tagID == nil`) must produce the same score as the same session started with a sticker.
+- **Shield buttons never end a session.** They only record a `shieldEncounter`. Ending a session goes through
+  `FocusSessionController`.
+- Builds need macOS and Xcode 26. Screen Time shielding and NFC work only on a physical iPhone with a paid developer team.
 - **Unverified platform behaviour is labelled as unverified** until someone tests it on a real device or finds Apple's
   documentation. The big one: whether a child can revoke parent-approved access in Settings.
 - **Engine changes must keep these tests green:**
@@ -60,6 +69,32 @@ Unsettled questions (what a child can switch off, what a parent may see, prices�
 | Screen Time permission, shields, locks | `AppModel.requestAuthorization`, `App/Services/ShieldManager.swift`, `QRLockShield.swift` |
 | Stickers and QR codes (leaving the main flow, track 4) | `App/Services/NFCService.swift`, `ClassroomKeys.swift`, `DymeCore/NFC`, `DymeCore/QR` |
 | Subscriptions | `App/Services/Store.swift`, `App/Views/PaywallView.swift`, `Config/Dyme.storekit` |
+
+## Architecture
+
+**Targets.** The app (`App/` + `Shared/`) and four extensions (`Extensions/*`). Each extension also compiles `Shared/`.
+Every target links `DymeCore`.
+
+- `ShieldConfiguration`: the shield UI. It shows the goal.
+- `ShieldAction`: shield buttons record `shieldEncounter`. They do not end the session.
+- `DeviceActivityMonitor`: usage thresholds become aligned or detour signals. Event names live in `Shared/MonitorEvents.swift`.
+- `ShareToDyme`: share sheet. A PDF, URL or text is verified and added to the reading inbox.
+
+**DymeCore** has no UI frameworks. State is in the App Group (`Storage/AppGroup.swift`), not in memory: `SignalLog`
+(JSONL per day), `ScoreStore`, `GoalStore`, `ReadingInbox`.
+
+**Older day score.** `EvaluationSystem.record` appends a signal, re-runs `EvaluationEngine` for that day, and saves to
+`ScoreStore`. It returns nil when no goal is set. The engine computes 0–100: 100 × weighted(focus 35%, reading 30%,
+aligned apps 20%, shield resistance 15%), renormalised over the components that have data. Each component saturates as
+`1 − e^(−x/k)`. The UI divides by 10 and shows it as 0–10. Reading credit = minutes × pace plausibility × goal
+relevance × scholarly trust. Default `PenaltyMode` is `.progressOnly`. Tunables are in `EvaluationConfig`.
+
+**Sessions.** `FocusSessionController` starts and ends a session. The app injects `applyShield` and `removeShield`
+(`App/Services/ShieldManager.swift`). Tags, while they exist, are signed `dyme://tag/v1/<id>?s=<hmac>` URLs
+(`NFC/TagProtocol.swift`).
+
+**Papers.** `PaperVerifier`: cache, then OpenAlex singleton lookup (free), then Crossref or arXiv, then OpenAlex title
+search (paid; accept only at ≥ 0.85 similarity). Retracted, withdrawn and missed works are unverified (× 0.7).
 
 ---
 
