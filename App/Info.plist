@@ -33,8 +33,14 @@
 	<string>1</string>
 	<key>DymeAppGroup</key>
 	<string>$(DYME_APP_GROUP)</string>
+	<key>DymeCloudContainer</key>
+	<string>$(DYME_CLOUD_CONTAINER)</string>
 	<key>NFCReaderUsageDescription</key>
 	<string>Dyme reads your sticker to start and end focus sessions.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>Dyme scans your block and unblock QR codes.</string>
+	<key>NSHealthShareUsageDescription</key>
+	<string>Dyme reads your activity, workouts and sleep to rate your day against your goals. Nothing leaves your iPhone.</string>
 	<key>OpenAlexAPIKey</key>
 	<string>$(OPENALEX_API_KEY)</string>
 	<key>UILaunchScreen</key>

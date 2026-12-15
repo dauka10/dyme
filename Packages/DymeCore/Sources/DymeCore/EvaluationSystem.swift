@@ -36,6 +36,11 @@ public struct EvaluationSystem: Sendable {
         return evaluation
     }
 
+    /// The chess-style review of a day (blunders, best move, score timeline). Pure; nothing is saved.
+    public func review(day: DayKey, goal: Goal, now: Date = Date()) -> DayReview {
+        DayReviewer(engine: engine).review(day: day, goal: goal, signals: log.signals(for: day), now: now, calendar: calendar)
+    }
+
     public func history() -> ScoreHistory {
         store.history(threshold: engine.config.streakThreshold)
     }

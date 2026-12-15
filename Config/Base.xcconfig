@@ -6,6 +6,8 @@ OPENALEX_API_KEY =
 // so change it to a reverse-DNS name you own. CI overrides it with the DYME_BUNDLE_ID repo variable.
 DYME_BUNDLE_ID = com.dyme.focus
 DYME_APP_GROUP = group.$(DYME_BUNDLE_ID)
+// iCloud container for Groups (CloudKit public database). Create it in the developer portal.
+DYME_CLOUD_CONTAINER = iCloud.$(DYME_BUNDLE_ID)
 
 // Your Apple team for signing. Set it in Local.xcconfig, not here.
 DEVELOPMENT_TEAM =

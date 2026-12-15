@@ -3,7 +3,12 @@ import DymeCore
 
 struct HomeView: View {
     @EnvironmentObject var model: AppModel
+    @EnvironmentObject var behavior: BehaviorModel
     @State private var editingGoal = false
+    // `-openReview YES` launch argument (debug/screenshots) opens the day review.
+    @State private var showingReview = UserDefaults.standard.bool(forKey: "openReview")
+    // `-openRating YES` opens "Why this rating?" (debug/screenshots).
+    @State private var showingRating = UserDefaults.standard.bool(forKey: "openRating")
 
     var body: some View {
         List {
@@ -19,6 +24,8 @@ struct HomeView: View {
                 Button(model.goal == nil ? "Set your goal" : "Edit goal") { editingGoal = true }
             }
 
+            BehaviorSection()
+
             Section("Today") {
                 if let e = model.today {
                     ScoreRing(score: e.score, grade: e.grade)
@@ -29,6 +36,9 @@ struct HomeView: View {
                     ComponentRow(label: "Aligned apps", value: e.components.alignment)
                     if let r = e.components.resistance { ComponentRow(label: "Shield resistance", value: r) }
                     ForEach(e.insights, id: \.self) { Text($0).font(.callout) }
+                    NavigationLink { ReviewView() } label: {
+                        Label("Day review", systemImage: "magnifyingglass")
+                    }
                 } else {
                     Text("Set a goal to start scoring your day.").foregroundStyle(.secondary)
                 }
@@ -54,9 +64,27 @@ struct HomeView: View {
                 }
                 #endif
             }
+
+            Section("Calendar") {
+                MonthCalendar()
+            }
+
+            Section {
+                NavigationLink { ReaderLibraryView() } label: {
+                    Label("Reading list", systemImage: "doc.text.magnifyingglass")
+                }
+            } footer: {
+                Text("Papers you read here count toward your score.")
+            }
         }
         .navigationTitle("Dyme")
+        .task { await behavior.refresh(screenTimeAvailable: model.authorized || DemoFlag.isOn) }
+        .refreshable { model.refresh() }
+        // A session, a shield or a usage threshold changed today's signals: re-rate the day too.
+        .onChange(of: model.today) { _, _ in Task { await behavior.refresh(screenTimeAvailable: model.authorized || DemoFlag.isOn) } }
         .sheet(isPresented: $editingGoal) { GoalEditor() }
+        .navigationDestination(isPresented: $showingReview) { ReviewView() }
+        .navigationDestination(isPresented: $showingRating) { BehaviorDetailView() }
     }
 }
 
@@ -72,13 +100,15 @@ struct ScoreRing: View {
                 .stroke(Color.accentColor, style: StrokeStyle(lineWidth: 14, lineCap: .round))
                 .rotationEffect(.degrees(-90))
             VStack {
-                Text("\(Int(score))").font(.system(size: 44, weight: .bold, design: .rounded))
+                Text((score / 10).formatted(.number.precision(.fractionLength(1))))
+                    .font(.system(size: 44, weight: .bold, design: .rounded))
+                Text("out of 10").font(.caption).foregroundStyle(.secondary)
                 Text(grade.rawValue.capitalized).font(.subheadline).foregroundStyle(.secondary)
             }
         }
         .frame(width: 160, height: 160)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("Today's score \(Int(score)) out of 100, \(grade.rawValue)")
+        .accessibilityLabel("Today's score \((score / 10).formatted(.number.precision(.fractionLength(1)))) out of 10, \(grade.rawValue)")
     }
 }
 

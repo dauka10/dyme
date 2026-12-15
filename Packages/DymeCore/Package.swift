@@ -9,6 +9,7 @@ let package = Package(
     ],
     targets: [
         .target(name: "DymeCore"),
+        .executableTarget(name: "behavior-report", dependencies: ["DymeCore"]),
         .testTarget(name: "DymeCoreTests", dependencies: ["DymeCore"]),
     ]
 )

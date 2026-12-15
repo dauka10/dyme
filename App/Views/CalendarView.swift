@@ -1,8 +1,8 @@
 import SwiftUI
 import DymeCore
 
-/// Month grid of daily scores (the "evaluation calendar").
-struct CalendarView: View {
+/// Month grid of daily scores (the "evaluation calendar"). Embedded in the Main tab.
+struct MonthCalendar: View {
     @EnvironmentObject var model: AppModel
     @State private var month = Calendar.current.startOfMonth(for: Date())
     @State private var selected: DayEvaluation?
@@ -11,17 +11,18 @@ struct CalendarView: View {
     private let columns = Array(repeating: GridItem(.flexible(), spacing: 6), count: 7)
 
     var body: some View {
-        ScrollView {
+        VStack(spacing: 8) {
             HStack {
                 Button { shift(-1) } label: { Image(systemName: "chevron.left") }
+                    .buttonStyle(.borderless)
                     .accessibilityLabel("Previous month")
                 Spacer()
                 Text(month.formatted(.dateTime.month(.wide).year())).font(.headline)
                 Spacer()
                 Button { shift(1) } label: { Image(systemName: "chevron.right") }
+                    .buttonStyle(.borderless)
                     .accessibilityLabel("Next month")
             }
-            .padding(.horizontal)
 
             LazyVGrid(columns: columns, spacing: 6) {
                 // Index-keyed: the symbols repeat ("S", "T"), and value-keyed ForEach drops duplicates.
@@ -37,13 +38,13 @@ struct CalendarView: View {
                         .onTapGesture { selected = e }
                 }
             }
-            .padding()
 
             if let avg = model.history.average(lastDays: 7) {
-                Text("7-day average: \(Int(avg))").font(.subheadline)
+                Text("7-day average: \((avg / 10).formatted(.number.precision(.fractionLength(1))))/10")
+                    .font(.subheadline).foregroundStyle(.secondary)
             }
         }
-        .navigationTitle("Calendar")
+        .padding(.vertical, 4)
         .sheet(item: $selected) { DayDetail(evaluation: $0) }
     }
 
@@ -74,7 +75,7 @@ struct DayCell: View {
                 .fill(evaluation == nil ? Color.secondary.opacity(0.08) : Color.accentColor.opacity(0.15 + 0.85 * score / 100)))
             .foregroundStyle(score > 60 ? .white : .primary)
             .accessibilityLabel(date.formatted(date: .complete, time: .omitted))
-            .accessibilityValue(evaluation.map { "Score \(Int($0.score))" } ?? "No data")
+            .accessibilityValue(evaluation.map { "Score \(($0.score / 10).formatted(.number.precision(.fractionLength(1)))) out of 10" } ?? "No data")
     }
 }
 
@@ -83,7 +84,7 @@ struct DayDetail: View {
     var body: some View {
         NavigationStack {
             List {
-                LabeledContent("Score", value: "\(Int(evaluation.score)) · \(evaluation.grade.rawValue)")
+                LabeledContent("Score", value: "\((evaluation.score / 10).formatted(.number.precision(.fractionLength(1))))/10 · \(evaluation.grade.rawValue)")
                 LabeledContent("Focus", value: "\(Int(evaluation.totals.focusMinutes)) min")
                 LabeledContent("Reading (credited)", value: "\(Int(evaluation.totals.creditedReadingMinutes)) min")
                 LabeledContent("Aligned apps", value: "\(Int(evaluation.totals.alignedMinutes)) min")

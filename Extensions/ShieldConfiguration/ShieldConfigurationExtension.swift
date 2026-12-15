@@ -29,7 +29,9 @@ final class ShieldConfigurationExtension: ShieldConfigurationDataSource {
             backgroundColor: UIColor.systemIndigo.withAlphaComponent(0.35),
             icon: UIImage(systemName: "target"),
             title: .init(text: "\(name ?? "This app") can wait", color: .white),
-            subtitle: .init(text: "You're in a focus session for \(goal). Tap your sticker to end it.", color: .white),
+            subtitle: .init(text: QRLockRegistry.anyBlocking()
+                ? "Blocked so you can work on \(goal). Scan your unblock QR code (or tap your sticker in a focus session) to open it."
+                : "You're in a focus session for \(goal). Tap your sticker to end it.", color: .white),
             primaryButtonLabel: .init(text: "Back to work", color: .white),
             primaryButtonBackgroundColor: .systemIndigo,
             secondaryButtonLabel: .init(text: "I really need it", color: .white)
