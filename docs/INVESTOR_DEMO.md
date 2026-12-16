@@ -86,7 +86,7 @@ Written below as `<id>`.
 | `<id>.ShieldAction` | App ID | Family Controls, App Groups | ✅ |
 | `<id>.DeviceActivityMonitor` | App ID | Family Controls, App Groups | ✅ |
 | `<id>.ShareToDyme` | App ID | App Groups | ✅ |
-| `<id>.Widgets` | App ID | App Groups | ❌ new, for the Live Activity / Dynamic Island |
+| `<id>.Widgets` | App ID | none | ✅ Live Activity / Dynamic Island (`DymeWidgets`) |
 | `group.<id>` | App Group | — | ✅ |
 | `iCloud.<id>` | iCloud container | — | ✅ (today used by Groups; track 5 will use its private database) |
 
@@ -116,9 +116,14 @@ Recommendation: **A now, B for investors who want it on their own phone, C for t
 
 ---
 
-## 3. Dynamic Island (Live Activity) — proposed
+## 3. Dynamic Island (Live Activity) — built
 
-Not in the app yet. It uses **ActivityKit** plus a **Widget Extension**; no special entitlement, no server.
+Built on `feature/dynamic-island`. Try it: run with `-demo YES -startFocus YES`, then go to the Home Screen.
+Simulator screenshots hide the island unless you add `--mask=ignored`:
+`xcrun simctl io booted screenshot --mask=ignored island.png`. Or tap **Start focus · 25 min** on the Main tab.
+The expanded and Lock Screen layouts have Xcode previews in `Extensions/DymeWidgets/FocusLiveActivity.swift`.
+
+It uses **ActivityKit** plus a **Widget Extension**; no special entitlement, no server.
 It shows on iPhone 14 Pro and later (Dynamic Island) and on the Lock Screen of every iPhone with iOS 16.1+.
 The simulator (iPhone 15 Pro or later) shows it too, so it can be demoed before any Apple approval.
 
