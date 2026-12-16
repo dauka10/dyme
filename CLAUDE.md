@@ -41,8 +41,8 @@ Unsettled questions (what a child can switch off, what a parent may see, prices�
   devices (child → parent), send only what `docs/FAMILY.md` allows: the rating, the band, and reasons drawn from our own
   signals. Never use the CloudKit *public* database or the Groups leaderboard for children. Ask before adding any
   analytics, crash reporter or third-party SDK.
-- **No secrets in git.** Keys go in `Config/Secrets.xcconfig` (gitignored) or GitHub Secrets. No API keys, team IDs or
-  bundle IDs in shared files.
+- **No secrets in git.** Keys go in `Config/Secrets.xcconfig` (gitignored) or GitHub Secrets. No API keys or team IDs
+  in shared files. Bundle IDs only through `$(DYME_BUNDLE_ID)`.
 - **Tests never call the network.** Use `StubHTTP` (see `ScholarlyTests.swift`).
 - **A focus session without a tag scores the same as a tagged one.** A session started from a button or another
   device (`tagID == nil`) must produce the same score as the same session started with a sticker.
@@ -82,6 +82,14 @@ Every target links `DymeCore`.
 
 **DymeCore** has no UI frameworks. State is in the App Group (`Storage/AppGroup.swift`), not in memory: `SignalLog`
 (JSONL per day), `ScoreStore`, `GoalStore`, `ReadingInbox`.
+
+**Behaviour rating (the main product).** `DymeCore/Behavior/`, pure Swift, on the device. `BehaviorEngine.evaluate`
+turns one `BehaviorDay` (Screen Time by category and hour, Health, focus sessions, pickups, and the day's context:
+normal, rest, sick or travel) into a `BehaviorVerdict`: a signed rating change of about −30…+30, with findings that
+explain it. `BehaviorRating` starts at 1000 and adds the daily changes. `BehaviorSystem` builds each day from the signal
+log and Health. A day runs 05:00 → 05:00. On iPhone, Screen Time arrives only as the `userDetour` / `userAligned`
+categories, not as named apps. Tunables are in `BehaviorConfig`; `penaltyScale = 0` makes it progress-only. It is
+separate from the older day score below. Rules, cases and direction: `docs/BEHAVIOR_ENGINE.md`.
 
 **Older day score.** `EvaluationSystem.record` appends a signal, re-runs `EvaluationEngine` for that day, and saves to
 `ScoreStore`. It returns nil when no goal is set. The engine computes 0–100: 100 × weighted(focus 35%, reading 30%,
