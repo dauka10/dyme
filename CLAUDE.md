@@ -25,7 +25,7 @@ Unsettled questions (what a child can switch off, what a parent may see, prices�
 ## Product principles
 
 1. **Verification, not blocking.** The product is the rating: it proves progress. Blocking is one lever the family
-   can use (for example, games unlock once the focus goal is verified). It is never the whole app.
+   can use. It is never the whole app.
 2. **Simple to switch on, hard to switch off.** For a child: Screen Time access approved by the parent, which the
    child can't remove alone. For an adult: a single button, plus friction to unlock. No QR codes or stickers in the main flow.
 3. **Never shame.** Every penalty is explained and paired with the better move. Missing data, sick days and rest days
@@ -161,18 +161,15 @@ Tasks, in order:
    - the parent set an unrealistic goal
 
    Get a parent to agree with your verdicts before you tune anything.
-2. **Earn screen time** (the family loop in `docs/FAMILY.md`): a pure DymeCore rule that turns today's verified
-   progress into unlocked detour minutes, for example "focus goal met → 30 min of games". Include tests and invariants: more verified
-   progress never earns less time, and missing data never earns or costs time. The app side (ManagedSettings) belongs to track 4.
-3. **What the parent may see**: a `FamilyShare` type in DymeCore holding only the fields `docs/FAMILY.md` allows,
+2. **What the parent may see**: a `FamilyShare` type in DymeCore holding only the fields `docs/FAMILY.md` allows,
    with a test that it can't carry Screen Time minutes. Track 5 sends it.
-4. **Labelling panel (offline, synthetic days only).**
+3. **Labelling panel (offline, synthetic days only).**
    - Export days with `swift run behavior-report --export 2000 > labels/days.jsonl`.
    - Write a small script in `tools/label-panel/`. It sends each day's `narrative` (never the engine's verdict) to several models and asks each for a band plus a one-line reason, as JSON. Ask the models to judge as a parent would.
    - Use at least two providers. For example: Claude (`claude-opus-5-5` for judging, `claude-haiku-5-5` for cheap bulk passes), plus an open model such as Qwen through Hugging Face. Check current model names and prices in each provider's docs before you write code.
    - When models agree with each other but not with the engine, that's a candidate bug. When the models disagree with each other, a person decides.
    - Your teammate runs the script with their own keys, which are never committed. Get their OK on cost before running more than 100 days.
-5. **"Was this fair?"**: a 👍/👎 on the rating page, built with track 1, stored on the device and exportable by the
+4. **"Was this fair?"**: a 👍/👎 on the rating page, built with track 1, stored on the device and exportable by the
    parent. These answers become the next calibration set, labelled by real families.
 
 Don't: put an LLM in the path that computes the rating; send any real person's data to a cloud model; tune numbers
@@ -196,7 +193,7 @@ Tasks, in order:
 1. Write the plan in the PR description and get approval.
 2. **Setup:** in onboarding, choose "This iPhone is for: me / my child". Child → `.child` authorization. Me → `.individual`.
 3. **Locks:** one "Block" button per lock and one "Start focus" button.
-   - Child: unblocking needs the parent, or happens automatically once track 3's earn-screen-time rule says the time is earned.
+   - Child: unblocking needs the parent.
    - Adult: unblocking needs a 3-second hold plus a 60-second wait, and ending focus early is recorded as a broken session, which already costs rating.
    Put the friction rules in a small DymeCore type with tests.
 4. **Remove from the UI:** the classroom-sticker section in Settings, the raised QR scan button and tab (agree the
