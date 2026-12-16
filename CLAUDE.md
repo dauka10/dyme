@@ -111,7 +111,7 @@ Tasks, in order:
 2. Decide the hero number: merge the two scores into one, or rename one so families understand both. Show 2 options as mock-ups and get approval before building.
 3. Design the **family flows**:
    - family onboarding: the parent installs → invites the child → the child's phone asks the parent to approve Screen Time access → goals are set together
-   - the child's Today screen: rating, reasons, "what earns my game time"
+   - the child's Today screen: rating and reasons
    - the parent's view: each child's rating and band, plus the parent's own day
    - daily goals editor with age-appropriate presets
    - states: no data, sick day, pending (before 22:00), access removed
