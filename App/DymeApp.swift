@@ -17,12 +17,25 @@ struct DymeApp: App {
                 .environmentObject(behavior)
                 // Background NFC tag read → iOS opens dyme://tag/v1/... → toggle the session.
                 .onOpenURL { model.handleTag(url: $0) }
+                // Dynamic Island: follow the running session and today's rating change.
+                .task { syncLiveActivity() }
+                .onChange(of: model.activeSession) { _, _ in syncLiveActivity() }
+                .onChange(of: behavior.today?.delta) { _, _ in syncLiveActivity() }
+                .onReceive(NotificationCenter.default.publisher(for: .dymeSessionChanged)) { _ in model.refresh() }
                 .onChange(of: phase) { _, p in
                     guard p == .active else { return }
                     model.refresh()
                     Task { await behavior.refresh(screenTimeAvailable: model.authorized || DemoFlag.isOn) }
                 }
         }
+    }
+}
+
+extension DymeApp {
+    private func syncLiveActivity() {
+        LiveActivityManager.sync(session: model.activeSession,
+                                 goalTitle: model.goal?.title ?? "Focus",
+                                 ratingChange: behavior.today?.delta)
     }
 }
 

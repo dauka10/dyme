@@ -41,6 +41,8 @@
 	<string>Dyme scans your block and unblock QR codes.</string>
 	<key>NSHealthShareUsageDescription</key>
 	<string>Dyme reads your activity, workouts and sleep to rate your day against your goals. Nothing leaves your iPhone.</string>
+	<key>NSSupportsLiveActivities</key>
+	<true/>
 	<key>OpenAlexAPIKey</key>
 	<string>$(OPENALEX_API_KEY)</string>
 	<key>UILaunchScreen</key>
