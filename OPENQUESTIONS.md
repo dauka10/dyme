@@ -59,11 +59,10 @@ hero number, or rename one so a parent and a child understand both?
 Research in `docs/` says penalties drive churn, but the founding idea is to penalise doomscrolling. For children in particular:
 should the rating ever go down, or only rise more slowly? The engine supports both (`BehaviorConfig.penaltyScale`).
 
-### B3. "Earn screen time": the core family loop?
-**Status:** testing (hypothesis) · **Owner:** tracks 3 + 4 · **Answer by:** the 5-family TestFlight pilot
+### B3. "Earn screen time" (verified progress unlocks game time)?
+**Status:** decided, 16 Dec 2026 · **Decided by:** owner
 
-Verified progress unlocks game or video time (for example, focus goal met → 30 minutes of games). It joins "verification, not blocking"
-with "few kids are self-motivated". Do families actually want it? See `docs/FAMILY.md`.
+**Dropped.** Verified progress does not unlock game or video time. Don't build it, and don't show it in the UI or the Dynamic Island.
 
 ### B4. Are stickers and QR codes gone for good?
 **Status:** open · **Owner:** owner · **Answer by:** the team's decision after the pilot

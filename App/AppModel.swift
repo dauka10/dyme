@@ -25,11 +25,13 @@ final class AppModel: ObservableObject {
     private let nfc = NFCService()
 
     init() {
-        controller = FocusSessionController(system: system)
-        controller.applyShield = { ShieldManager.applyShield() }
-        controller.removeShield = { ShieldManager.removeShield() }
+        controller = FocusActions.makeController(system: system)
         #if DEBUG
         DemoData.seedIfRequested(system: system)
+        // `-startFocus YES`: start a 25-min session at launch (Dynamic Island screenshots and demos).
+        if UserDefaults.standard.bool(forKey: "startFocus"), controller.active == nil {
+            controller.start(tagID: nil, plannedMinutes: 25)
+        }
         #endif
         goal = GoalStore.load()
         refresh()
@@ -115,6 +117,20 @@ final class AppModel: ObservableObject {
         } catch {
             message = "Couldn't save the session: \(error.localizedDescription)"
         }
+    }
+
+    // MARK: Focus without a sticker
+
+    /// One tap starts focus. Scores the same as a sticker-started session (`tagID == nil`).
+    func startFocus(minutes: Double = 25) {
+        controller.start(tagID: nil, plannedMinutes: minutes)
+        message = nil
+        refresh()
+    }
+
+    func endFocus() {
+        do { try controller.end() } catch { message = "Couldn't save the session: \(error.localizedDescription)" }
+        refresh()
     }
 
     // MARK: QR locks (block / unblock codes)

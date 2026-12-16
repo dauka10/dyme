@@ -25,13 +25,14 @@ targets:
   Dyme:
     type: application
     platform: iOS
-    sources: [App, Shared]
+    sources: [App, Shared, LiveActivityShared]
     dependencies:
       - package: DymeCore
       - target: ShieldConfiguration
       - target: ShieldAction
       - target: DeviceActivityMonitorExtension
       - target: ShareToDyme
+      - target: DymeWidgets
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: $(DYME_BUNDLE_ID)
@@ -45,6 +46,8 @@ targets:
         CFBundleDisplayName: Dyme
         DymeAppGroup: $(DYME_APP_GROUP)
         UILaunchScreen: {}
+        # Focus sessions show in the Dynamic Island and on the Lock Screen (DymeWidgets).
+        NSSupportsLiveActivities: true
         NFCReaderUsageDescription: Dyme reads your sticker to start and end focus sessions.
         NSCameraUsageDescription: Dyme scans your block and unblock QR codes.
         NSHealthShareUsageDescription: Dyme reads your activity, workouts and sleep to rate your day against your goals. Nothing leaves your iPhone.
@@ -162,3 +165,22 @@ targets:
       path: Extensions/ShareToDyme/ShareToDyme.entitlements
       properties:
         com.apple.security.application-groups: [$(DYME_APP_GROUP)]
+
+  # Live Activity for focus sessions: Dynamic Island + Lock Screen. No App Group or entitlement needed:
+  # ActivityKit hands it the state. The End button is an App Intent that runs in the app's process.
+  DymeWidgets:
+    type: app-extension
+    platform: iOS
+    sources: [Extensions/DymeWidgets, LiveActivityShared]
+    dependencies:
+      - package: DymeCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(DYME_BUNDLE_ID).Widgets
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: $(inherited) WIDGET_EXTENSION
+    info:
+      path: Extensions/DymeWidgets/Info.plist
+      properties:
+        CFBundleDisplayName: Dyme
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension

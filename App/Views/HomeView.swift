@@ -48,7 +48,13 @@ struct HomeView: View {
             Section("Focus session") {
                 if let s = model.activeSession {
                     Text("Running since \(s.start.formatted(date: .omitted, time: .shortened))")
-                    Text("Tap your sticker again to end it.").font(.footnote).foregroundStyle(.secondary)
+                    Button(role: .destructive) { model.endFocus() } label: {
+                        Label("End focus", systemImage: "stop.circle")
+                    }
+                } else {
+                    Button { model.startFocus() } label: {
+                        Label("Start focus · 25 min", systemImage: "play.circle.fill")
+                    }
                 }
                 Button {
                     model.scanSticker()

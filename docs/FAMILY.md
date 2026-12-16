@@ -43,10 +43,7 @@ Status: decided 15 Dec 2026 after tracker feedback. **Replaces the schools plan*
 
 1. Parent and child set 2–3 goals **together**: homework focus, bedtime, movement, a limit on games/video.
 2. The child's phone verifies the day (BehaviorEngine). The child sees the rating and its reasons; the parent sees the rating.
-3. **Verified progress earns screen time.** For example, if the focus goal is met, games unlock for 30 minutes. Blocking becomes
-   the consequence of an unverified day, not the default state. This joins Aidar's "verification, not blocking" to
-   Kanat's "few kids are self-motivated".
-4. The parent uses Dyme for their own day too. This is the millennial audience, and it is the reason the parent opens the app every day.
+3. The parent uses Dyme for their own day too. This is the millennial audience, and it is the reason the parent opens the app every day.
 
 Test it with **5 families** for two weeks on TestFlight before building the full parent dashboard.
 
@@ -78,5 +75,5 @@ Test it with **5 families** for two weeks on TestFlight before building the full
 See the tracks in the root `CLAUDE.md`. In short:
 - Track 4 replaces QR/stickers with parent-approved locks (kids) and simple locks with friction (adults).
 - Track 5 builds the parent ↔ child link first, then the watch and the Mac.
-- Track 3 adds child profiles and the earn-screen-time rule.
+- Track 3 adds child profiles.
 - Track 6 (new) owns pricing, competitor reviews, unit economics and the Threads launch.
