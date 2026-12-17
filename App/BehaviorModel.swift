@@ -21,12 +21,12 @@ final class BehaviorModel: ObservableObject {
     init(store: BehaviorStore = BehaviorStore()) {
         self.store = store
         system = BehaviorSystem(store: store)
-        #if DEBUG
+        #if DEBUG || DEMO_BUILD
         DemoData.seedBehaviorIfRequested(system: system)
         #endif
         goals = store.goals
         kind = store.kind(for: DayKey(Date()))
-        healthRequested = health.wasRequested || UserDefaults.standard.bool(forKey: "demo")
+        healthRequested = health.wasRequested || DemoFlag.isOn
         publish()
     }
 
@@ -67,7 +67,7 @@ final class BehaviorModel: ObservableObject {
     }
 
     private func snapshot(_ day: DayKey, _ now: Date) async -> HealthSnapshot? {
-        #if DEBUG
+        #if DEBUG || DEMO_BUILD
         if DemoData.isRequested { return DemoData.health(for: day) }
         #endif
         return await health.snapshot(for: day, now: now)

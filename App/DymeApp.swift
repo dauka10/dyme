@@ -39,8 +39,17 @@ extension DymeApp {
     }
 }
 
-/// `-demo YES` in any build (the seeding itself is debug-only, see DemoData).
-enum DemoFlag { static var isOn: Bool { UserDefaults.standard.bool(forKey: "demo") } }
+/// `-demo YES` in any build (the seeding itself is debug-only, see DemoData). Always on in the demo build.
+enum DemoFlag { static var isOn: Bool { DemoBuild.isOn || UserDefaults.standard.bool(forKey: "demo") } }
+
+/// The TestFlight demo build (`DymeDemo` target): sample data, no Screen Time entitlement, so no blocking.
+enum DemoBuild {
+    #if DEMO_BUILD
+    static let isOn = true
+    #else
+    static let isOn = false
+    #endif
+}
 
 struct RootView: View {
     @EnvironmentObject var model: AppModel
@@ -59,16 +68,19 @@ struct RootView: View {
                 .tabItem { Label("Main", systemImage: "target") }.tag(0)
             NavigationStack { GroupsView() }
                 .tabItem { Label("Groups", systemImage: "person.3") }.tag(1)
-            Color.clear
-                .tabItem { Text(" ") }.tag(Self.scanTab)
-                .accessibilityHidden(true)
-            NavigationStack { QRCodeView() }
-                .tabItem { Label("Locks", systemImage: "lock") }.tag(2)
+            // Locks and QR scanning need Screen Time, which the demo build doesn't have.
+            if !DemoBuild.isOn {
+                Color.clear
+                    .tabItem { Text(" ") }.tag(Self.scanTab)
+                    .accessibilityHidden(true)
+                NavigationStack { QRCodeView() }
+                    .tabItem { Label("Locks", systemImage: "lock") }.tag(2)
+            }
             NavigationStack { SettingsView() }
                 .tabItem { Label("Settings", systemImage: "gearshape") }.tag(3)
         }
         .overlay(alignment: .bottom) {
-            ScanButton { scanning = true }
+            if !DemoBuild.isOn { ScanButton { scanning = true } }
         }
         .fullScreenCover(isPresented: $scanning) {
             QRScanScreen { model.handleQR(string: $0) }

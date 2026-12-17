@@ -60,6 +60,9 @@ final class Store: ObservableObject {
         // `-debugPro YES` unlocks Pro in debug builds (screenshots, device testing without a sandbox account).
         pro = pro || UserDefaults.standard.bool(forKey: "debugPro")
         #endif
+        #if DEMO_BUILD
+        pro = true  // investors see every screen without a sandbox purchase
+        #endif
         isPro = pro
     }
 

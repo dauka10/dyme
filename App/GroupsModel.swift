@@ -22,7 +22,7 @@ final class GroupsModel: ObservableObject {
     private static let nameKey = "dyme.groups.displayName"
 
     init() {
-        #if DEBUG
+        #if DEBUG || DEMO_BUILD
         backend = DemoData.isRequested ? DemoGroupBackend() : CloudKitGroupBackend()
         #else
         backend = CloudKitGroupBackend()
@@ -32,7 +32,7 @@ final class GroupsModel: ObservableObject {
            let saved = try? JSONDecoder().decode([FriendGroup].self, from: data) {
             groups = saved
         }
-        #if DEBUG
+        #if DEBUG || DEMO_BUILD
         if DemoData.isRequested, groups.isEmpty {
             groups = [FriendGroup(code: "STUDY7", name: "Thesis crew")]
             if displayName.isEmpty { displayName = "You" }
