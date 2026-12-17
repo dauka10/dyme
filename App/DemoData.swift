@@ -1,12 +1,18 @@
-#if DEBUG
+#if DEBUG || DEMO_BUILD
 import Foundation
 import DymeCore
 
 /// Fills the app with realistic sample data for simulator previews and screenshots.
-/// Debug builds only. Launch with `-demo YES` (Xcode scheme argument or `simctl launch … -demo YES`).
+/// Debug builds with `-demo YES`, and always in the TestFlight demo build (DymeDemo). Launch with `-demo YES` (Xcode scheme argument or `simctl launch … -demo YES`).
 /// Optional: `-tab 0…3` opens a specific tab.
 enum DemoData {
-    static var isRequested: Bool { UserDefaults.standard.bool(forKey: "demo") }
+    static var isRequested: Bool {
+        #if DEMO_BUILD
+        true
+        #else
+        UserDefaults.standard.bool(forKey: "demo")
+        #endif
+    }
     private static let seededKey = "dyme.demo.seeded.v1"
 
     static func seedIfRequested(system: EvaluationSystem) {

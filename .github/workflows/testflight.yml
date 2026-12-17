@@ -1,6 +1,8 @@
 # Archives, signs and uploads a build to TestFlight.
 #
 # Triggers: push a tag like v0.2.0 (sets the version to 0.2.0), or run it by hand from the Actions tab.
+# Which app: a tag builds the full app (Dyme). By hand you choose: DymeDemo is the investor demo with sample data and
+#   no Screen Time, so it signs before Apple approves Family Controls (Distribution). Both upload to the same app record.
 # Signing: Xcode automatic signing driven by an App Store Connect API key. No certificates or
 #   profiles are stored in the repo; Xcode creates and fetches them on the runner.
 #
@@ -13,6 +15,12 @@ on:
   push:
     tags: ["v*"]
   workflow_dispatch:
+    inputs:
+      scheme:
+        description: "Dyme = full app (needs Family Controls approval). DymeDemo = investor demo."
+        type: choice
+        options: [DymeDemo, Dyme]
+        default: DymeDemo
 
 concurrency:
   group: testflight
@@ -30,6 +38,7 @@ jobs:
       ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
       APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
       DYME_BUNDLE_ID: ${{ vars.DYME_BUNDLE_ID }}
+      SCHEME: ${{ inputs.scheme || 'Dyme' }}
     steps:
       - uses: actions/checkout@v4
 
@@ -67,13 +76,13 @@ jobs:
           fi
           echo "VERSION=$VERSION" >> "$GITHUB_ENV"
           echo "BUILD_NUMBER=$BUILD_NUMBER" >> "$GITHUB_ENV"
-          echo "Building $VERSION ($BUILD_NUMBER) for $DYME_BUNDLE_ID"
+          echo "Building $SCHEME $VERSION ($BUILD_NUMBER) for $DYME_BUNDLE_ID"
 
       - name: Archive
         run: |
           set -o pipefail
           xcodebuild archive \
-            -project Dyme.xcodeproj -scheme Dyme -configuration Release \
+            -project Dyme.xcodeproj -scheme "$SCHEME" -configuration Release \
             -destination 'generic/platform=iOS' \
             -archivePath "$ARCHIVE" \
             -allowProvisioningUpdates \
@@ -103,7 +112,7 @@ jobs:
             -authenticationKeyIssuerID "$ASC_ISSUER_ID" \
             | tee "$RUNNER_TEMP/export.log" | grep -E "error:|Upload succeeded|EXPORT (SUCCEEDED|FAILED)" || true
           grep -q "EXPORT SUCCEEDED" "$RUNNER_TEMP/export.log"
-          echo "### Uploaded $VERSION ($BUILD_NUMBER) to App Store Connect" >> "$GITHUB_STEP_SUMMARY"
+          echo "### Uploaded $SCHEME $VERSION ($BUILD_NUMBER) to App Store Connect" >> "$GITHUB_STEP_SUMMARY"
           echo "It appears in TestFlight after Apple finishes processing (usually 5–30 min)." >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload logs

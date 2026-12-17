@@ -21,33 +21,26 @@ settings:
     MARKETING_VERSION: "0.1.0"
     CURRENT_PROJECT_VERSION: "1"
 
-targets:
-  Dyme:
+# Shared by the full app (Dyme) and the TestFlight demo (DymeDemo). Each target adds its own entitlements.
+targetTemplates:
+  DymeApp:
     type: application
     platform: iOS
-    sources: [App, Shared, LiveActivityShared]
-    dependencies:
-      - package: DymeCore
-      - target: ShieldConfiguration
-      - target: ShieldAction
-      - target: DeviceActivityMonitorExtension
-      - target: ShareToDyme
-      - target: DymeWidgets
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: $(DYME_BUNDLE_ID)
         TARGETED_DEVICE_FAMILY: "1"
-    scheme:
-      # Local StoreKit testing (7-day trial, yearly/monthly). Real prices live in App Store Connect.
-      storeKitConfiguration: Config/Dyme.storekit
     info:
-      path: App/Info.plist
       properties:
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         CFBundleDisplayName: Dyme
         DymeAppGroup: $(DYME_APP_GROUP)
         UILaunchScreen: {}
         # Focus sessions show in the Dynamic Island and on the Lock Screen (DymeWidgets).
         NSSupportsLiveActivities: true
+        # Only standard encryption (HTTPS, HMAC), so TestFlight doesn't ask about export compliance on every build.
+        ITSAppUsesNonExemptEncryption: false
         NFCReaderUsageDescription: Dyme reads your sticker to start and end focus sessions.
         NSCameraUsageDescription: Dyme scans your block and unblock QR codes.
         NSHealthShareUsageDescription: Dyme reads your activity, workouts and sleep to rate your day against your goals. Nothing leaves your iPhone.
@@ -58,6 +51,23 @@ targets:
           - CFBundleURLName: $(DYME_BUNDLE_ID).tag
             CFBundleURLSchemes: [dyme]
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+
+targets:
+  Dyme:
+    templates: [DymeApp]
+    sources: [App, Shared, LiveActivityShared]
+    dependencies:
+      - package: DymeCore
+      - target: ShieldConfiguration
+      - target: ShieldAction
+      - target: DeviceActivityMonitorExtension
+      - target: ShareToDyme
+      - target: DymeWidgets
+    scheme:
+      # Local StoreKit testing (7-day trial, yearly/monthly). Real prices live in App Store Connect.
+      storeKitConfiguration: Config/Dyme.storekit
+    info:
+      path: App/Info.plist
     entitlements:
       path: App/Dyme.entitlements
       properties:
@@ -67,6 +77,32 @@ targets:
         com.apple.developer.healthkit: true
         com.apple.developer.icloud-services: [CloudKit]
         com.apple.developer.icloud-container-identifiers: [$(DYME_CLOUD_CONTAINER)]
+
+  # TestFlight demo for investors (docs/INVESTOR_DEMO.md, path B). Same bundle ID and app record as Dyme, but:
+  # no Family Controls entitlement and no Screen Time extensions (so it can ship before Apple approves them),
+  # no NFC or iCloud, sample data always on, Pro unlocked. The DEMO_BUILD flag switches the app code.
+  DymeDemo:
+    templates: [DymeApp]
+    sources:
+      - path: App
+        excludes: [Info.plist, Dyme.entitlements]
+      - Shared
+      - LiveActivityShared
+    dependencies:
+      - package: DymeCore
+      - target: ShareToDyme
+      - target: DymeWidgets
+    settings:
+      base:
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: $(inherited) DEMO_BUILD
+    scheme: {}
+    info:
+      path: Demo/Info.plist
+    entitlements:
+      path: Demo/DymeDemo.entitlements
+      properties:
+        com.apple.security.application-groups: [$(DYME_APP_GROUP)]
+        com.apple.developer.healthkit: true
 
   ShieldConfiguration:
     type: app-extension
@@ -80,6 +116,8 @@ targets:
     info:
       path: Extensions/ShieldConfiguration/Info.plist
       properties:
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         CFBundleDisplayName: Dyme Shield
         DymeAppGroup: $(DYME_APP_GROUP)
         NSExtension:
@@ -103,6 +141,8 @@ targets:
     info:
       path: Extensions/ShieldAction/Info.plist
       properties:
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         CFBundleDisplayName: Dyme Shield Action
         DymeAppGroup: $(DYME_APP_GROUP)
         NSExtension:
@@ -126,6 +166,8 @@ targets:
     info:
       path: Extensions/DeviceActivityMonitor/Info.plist
       properties:
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         CFBundleDisplayName: Dyme Monitor
         DymeAppGroup: $(DYME_APP_GROUP)
         NSExtension:
@@ -149,6 +191,8 @@ targets:
     info:
       path: Extensions/ShareToDyme/Info.plist
       properties:
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         CFBundleDisplayName: Dyme
         DymeAppGroup: $(DYME_APP_GROUP)
         OpenAlexAPIKey: $(OPENALEX_API_KEY)
@@ -181,6 +225,8 @@ targets:
     info:
       path: Extensions/DymeWidgets/Info.plist
       properties:
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         CFBundleDisplayName: Dyme
         NSExtension:
           NSExtensionPointIdentifier: com.apple.widgetkit-extension

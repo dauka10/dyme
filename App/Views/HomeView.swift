@@ -12,6 +12,14 @@ struct HomeView: View {
 
     var body: some View {
         List {
+            if DemoBuild.isOn {
+                Section {
+                    Label("Demo with sample days. Start a focus session to see it in the Dynamic Island.",
+                          systemImage: "sparkles")
+                        .font(.footnote)
+                }
+            }
+
             Section("Goal") {
                 if let goal = model.goal {
                     VStack(alignment: .leading, spacing: 4) {
@@ -56,13 +64,15 @@ struct HomeView: View {
                         Label("Start focus · 25 min", systemImage: "play.circle.fill")
                     }
                 }
-                Button {
-                    model.scanSticker()
-                } label: {
-                    Label(model.activeSession == nil ? "Scan sticker to focus" : "Scan sticker to release",
-                          systemImage: "wave.3.right")
+                if !DemoBuild.isOn {
+                    Button {
+                        model.scanSticker()
+                    } label: {
+                        Label(model.activeSession == nil ? "Scan sticker to focus" : "Scan sticker to release",
+                              systemImage: "wave.3.right")
+                    }
+                    .disabled(!NFCService.isAvailable)
                 }
-                .disabled(!NFCService.isAvailable)
                 #if DEBUG
                 Button("Debug: toggle without sticker") {
                     try? model.controller.toggle(tagID: nil, plannedMinutes: 1)

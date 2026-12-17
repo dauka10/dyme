@@ -73,13 +73,16 @@ Unsettled questions (what a child can switch off, what a parent may see, pricesâ
 
 ## Architecture
 
-**Targets.** The app (`App/` + `Shared/`) and four extensions (`Extensions/*`). Each extension also compiles `Shared/`.
-Every target links `DymeCore`.
+**Targets.** The app (`App/` + `Shared/`) and five extensions (`Extensions/*`). Each extension also compiles `Shared/`.
+Every target links `DymeCore`. `DymeDemo` is the TestFlight investor demo: the same app with the `DEMO_BUILD` flag
+(sample data, Pro unlocked), no Family Controls entitlement and no Screen Time extensions (`docs/TESTFLIGHT.md`).
+Anything that touches Screen Time must stay out of the demo (`DemoBuild.isOn`).
 
 - `ShieldConfiguration`: the shield UI. It shows the goal.
 - `ShieldAction`: shield buttons record `shieldEncounter`. They do not end the session.
 - `DeviceActivityMonitor`: usage thresholds become aligned or detour signals. Event names live in `Shared/MonitorEvents.swift`.
 - `ShareToDyme`: share sheet. A PDF, URL or text is verified and added to the reading inbox.
+- `DymeWidgets`: the focus-session Live Activity (Dynamic Island, Lock Screen). Its End button goes through `FocusSessionController`.
 
 **DymeCore** has no UI frameworks. State is in the App Group (`Storage/AppGroup.swift`), not in memory: `SignalLog`
 (JSONL per day), `ScoreStore`, `GoalStore`, `ReadingInbox`.

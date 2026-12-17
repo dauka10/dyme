@@ -29,7 +29,7 @@ never raises the rating, more progress never lowers it, sick days never cost poi
 
 **Be honest with investors about this number.** The 100 cases were judged by the same agent that tuned the engine
 (`OPENQUESTIONS.md` C1), so 90/100 overstates real-world fit. What makes it credible:
-1. **Parent panel:** 3–5 parents label 30 exported days (narrative only, no verdict). Report their agreement with the engine.
+1. **Parent panel** (`tools/parent-panel/`): 3–5 parents label 30 exported days (narrative only, no verdict). Report their agreement with the engine.
 2. **Model panel** (track 3, task 4): several AI models label the same synthetic days; agreement between them and the
    engine finds candidate bugs. Synthetic days only, never real people's data.
 3. **"Was this fair?" 👍/👎** in the pilot (track 3, task 5): the first real-family accuracy number.
@@ -108,11 +108,11 @@ Developers report waits of weeks for Distribution (`OPENQUESTIONS.md` A5). Until
 | Path | Investor gets | Needs | When |
 |---|---|---|---|
 | **A. In person** | Your iPhone, or theirs plugged into your Mac | Development entitlement; their device registered (up to 100 iPhones/year) | **Now** |
-| **B. TestFlight "demo" build** | Public TestFlight link; rating with demo data + Apple Health + focus sessions + Dynamic Island, **no Screen Time blocking** | A build configuration without the Family Controls entitlement and extensions; App Store Connect record; short Beta App Review | ~1 week of work |
+| **B. TestFlight "demo" build** | TestFlight; rating with sample days + focus sessions + Dynamic Island, **no Screen Time blocking** | The `DymeDemo` target (built, see `docs/TESTFLIGHT.md`); App Store Connect record; Beta App Review only for a public link | **Ready to upload** |
 | **C. Full TestFlight** | Everything, including blocking | Family Controls (Distribution) approved for all 4 bundle IDs | When Apple approves |
 
-Recommendation: **A now, B for investors who want it on their own phone, C for the 5-family pilot.** Path B needs a
-`project.yml` change (a second scheme/configuration), so agree it before building. TestFlight builds expire after 90 days.
+Recommendation: **A now, B for investors who want it on their own phone, C for the 5-family pilot.**
+TestFlight builds expire after 90 days.
 
 ---
 
@@ -191,5 +191,4 @@ parent ↔ child sync uses the family's own iCloud (CloudKit private database, t
 
 ## 6. Open items for the owner
 
-- Approve path B (a TestFlight build without Screen Time) before anyone changes `project.yml`.
 - Has the Family Controls (Distribution) request been submitted for all 4 bundle IDs?

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>$(DEVELOPMENT_LANGUAGE)</string>
+	<key>CFBundleDisplayName</key>
+	<string>Dyme</string>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleIdentifier</key>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>$(PRODUCT_NAME)</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>$(MARKETING_VERSION)</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>$(DYME_BUNDLE_ID).tag</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>dyme</string>
+			</array>
+		</dict>
+	</array>
+	<key>CFBundleVersion</key>
+	<string>$(CURRENT_PROJECT_VERSION)</string>
+	<key>DymeAppGroup</key>
+	<string>$(DYME_APP_GROUP)</string>
+	<key>DymeCloudContainer</key>
+	<string>$(DYME_CLOUD_CONTAINER)</string>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
+	<key>NFCReaderUsageDescription</key>
+	<string>Dyme reads your sticker to start and end focus sessions.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>Dyme scans your block and unblock QR codes.</string>
+	<key>NSHealthShareUsageDescription</key>
+	<string>Dyme reads your activity, workouts and sleep to rate your day against your goals. Nothing leaves your iPhone.</string>
+	<key>NSSupportsLiveActivities</key>
+	<true/>
+	<key>OpenAlexAPIKey</key>
+	<string>$(OPENALEX_API_KEY)</string>
+	<key>UILaunchScreen</key>
+	<dict/>
+	<key>UISupportedInterfaceOrientations</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+	</array>
+</dict>
+</plist>

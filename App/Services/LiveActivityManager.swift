@@ -6,8 +6,10 @@ import DymeCore
 enum FocusActions {
     static func makeController(system: EvaluationSystem = EvaluationSystem()) -> FocusSessionController {
         let c = FocusSessionController(system: system)
+        #if !DEMO_BUILD
         c.applyShield = { ShieldManager.applyShield() }
         c.removeShield = { ShieldManager.removeShield() }
+        #endif
         return c
     }
 

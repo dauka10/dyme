@@ -9,7 +9,8 @@ final class AppModel: ObservableObject {
     @Published var today: DayEvaluation?
     @Published var history = ScoreHistory(days: [:])
     @Published var activeSession: FocusSessionController.Active?
-    @Published var authorized = AuthorizationCenter.shared.authorizationStatus == .approved
+    /// Always false in the TestFlight demo build, which has no Screen Time entitlement.
+    @Published var authorized = !DemoBuild.isOn && AuthorizationCenter.shared.authorizationStatus == .approved
     @Published var message: String?
 
     @Published var detourSelection = SelectionStore.load(.detour) {
@@ -26,7 +27,7 @@ final class AppModel: ObservableObject {
 
     init() {
         controller = FocusActions.makeController(system: system)
-        #if DEBUG
+        #if DEBUG || DEMO_BUILD
         DemoData.seedIfRequested(system: system)
         // `-startFocus YES`: start a 25-min session at launch (Dynamic Island screenshots and demos).
         if UserDefaults.standard.bool(forKey: "startFocus"), controller.active == nil {

@@ -91,7 +91,7 @@ enum GroupError: LocalizedError {
     }
 }
 
-#if DEBUG
+#if DEBUG || DEMO_BUILD
 /// Fake friends for `-demo YES` and the simulator.
 actor DemoGroupBackend: GroupBackend {
     private var groups: [String: FriendGroup] = [:]
