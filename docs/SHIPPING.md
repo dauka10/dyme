@@ -62,6 +62,10 @@ gh secret set APPLE_TEAM_ID
 gh variable set DYME_BUNDLE_ID --body "com.yourname.dyme"
 ```
 
+## Investor demo (DymeDemo)
+The `DymeDemo` scheme ships without Screen Time, so it signs before Family Controls is approved:
+`gh workflow run testflight.yml -f scheme=DymeDemo`. Details and App Store Connect texts: `docs/TESTFLIGHT.md`.
+
 ## Shipping a build
 ```sh
 git tag v0.2.0 && git push origin v0.2.0   # version 0.2.0, build number = workflow run number
