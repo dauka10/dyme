@@ -55,7 +55,7 @@ Unsettled questions (what a child can switch off, what a parent may see, pricesâ
   - `BehaviorEngineTests`: agreement with the 100 hand-judged cases stays at or above 90/100.
   - `BehaviorInvariantTests`: on 5,000 generated days, more scrolling never raises the rating, more progress never lowers it, and sick days are never penalised.
   Never lower a floor to make a change pass. Explain the trade-off instead.
-- Debug launch arguments: `-demo YES`, `-tab N`, `-openReview YES`, `-openRating YES`, `-debugPro YES`, `-startFocus YES`
+- Debug launch arguments: `-demo YES`, `-tab N`, `-openReview YES`, `-openRating YES`, `-debugPro YES`, `-startFocus YES`, `-detourDemo instagram|linkedin`
   (starts a 25-min focus session, so the Dynamic Island shows).
 
 ## Map

@@ -24,3 +24,9 @@ struct EndFocusIntent: LiveActivityIntent {
         return .result()
     }
 }
+
+/// The detour demo's Live Activity: a 15-second countdown (standing for one hour) in Instagram or LinkedIn,
+/// then the engine's verdict on that hour. See `DetourDemo`.
+struct DetourActivityAttributes: ActivityAttributes {
+    typealias ContentState = DetourDemo.LiveState
+}

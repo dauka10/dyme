@@ -1,4 +1,5 @@
 import SwiftUI
+import DymeCore
 
 @main
 struct DymeApp: App {
@@ -6,6 +7,7 @@ struct DymeApp: App {
     @StateObject private var store = Store()
     @StateObject private var groups = GroupsModel()
     @StateObject private var behavior = BehaviorModel()
+    @StateObject private var detourDemo = DetourDemoRunner()
     @Environment(\.scenePhase) private var phase
 
     var body: some Scene {
@@ -15,16 +17,27 @@ struct DymeApp: App {
                 .environmentObject(store)
                 .environmentObject(groups)
                 .environmentObject(behavior)
+                .environmentObject(detourDemo)
                 // Background NFC tag read → iOS opens dyme://tag/v1/... → toggle the session.
                 .onOpenURL { model.handleTag(url: $0) }
                 // Dynamic Island: follow the running session and today's rating change.
-                .task { syncLiveActivity() }
+                .task {
+                    syncLiveActivity()
+                    #if DEBUG
+                    // `-detourDemo instagram|linkedin` (screen recordings) starts the detour demo on launch.
+                    if let raw = UserDefaults.standard.string(forKey: "detourDemo"), let app = DetourDemo.App(rawValue: raw) {
+                        try? await Task.sleep(for: .seconds(2))
+                        detourDemo.start(app, behavior: behavior)
+                    }
+                    #endif
+                }
                 .onChange(of: model.activeSession) { _, _ in syncLiveActivity() }
                 .onChange(of: behavior.today?.delta) { _, _ in syncLiveActivity() }
                 .onReceive(NotificationCenter.default.publisher(for: .dymeSessionChanged)) { _ in model.refresh() }
                 .onChange(of: phase) { _, p in
                     guard p == .active else { return }
                     model.refresh()
+                    detourDemo.appBecameActive()
                     Task { await behavior.refresh(screenTimeAvailable: model.authorized || DemoFlag.isOn) }
                 }
         }

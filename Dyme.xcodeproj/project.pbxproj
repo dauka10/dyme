@@ -11,6 +11,7 @@
 		0528B1E4D23365B674AB989F /* ShieldManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0769F04EE1F2CA5A09E6ACF /* ShieldManager.swift */; };
 		057C58DD35A59102F3AF303C /* PaperViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = E59E5F67DE78577E154229F2 /* PaperViews.swift */; };
 		05DCAAB50F3C1FC7C9E0020A /* MonitorEvents.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC53955FB9F4C68B72343B34 /* MonitorEvents.swift */; };
+		06EE955B6B8F42AF2962CA77 /* DetourDemoRunner.swift in Sources */ = {isa = PBXBuildFile; fileRef = F529A566BFE5BFF9720EEC7B /* DetourDemoRunner.swift */; };
 		06FB03A6974BD31BC8F82430 /* QRLockSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = E85A5A018216B6FFC62FFFFD /* QRLockSettings.swift */; };
 		0D0CD47047F4A1BAF13B3FD1 /* QRScanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B0CF47C448C066A7DE6B3B3 /* QRScanner.swift */; };
 		0FFA10E6B01B9FEAF396ECAA /* Store.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11F34A64CA002E65FDFFE4A9 /* Store.swift */; };
@@ -43,6 +44,7 @@
 		5727EF5B88BEA6D9B611A37B /* SelectionStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE4692838D02195863EA125E /* SelectionStore.swift */; };
 		5738857F3778F57223BBA0FA /* TagSecret.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6D8946704FB64C817B6F0B1 /* TagSecret.swift */; };
 		58C46CC0E4B1915E43E50185 /* QRCodeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DFDE5FD21797BCD98E9B59F0 /* QRCodeView.swift */; };
+		5A20ECC2D36C829045B540FA /* DetourDemoRunner.swift in Sources */ = {isa = PBXBuildFile; fileRef = F529A566BFE5BFF9720EEC7B /* DetourDemoRunner.swift */; };
 		5C13B0D7033D91F0428ABD42 /* DymeWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = C6F52D828FB6AE661FA80E69 /* DymeWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		6552BE69FC0BE8513A43FC0C /* ClassroomKeys.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5479C34D1E47344EA7C3305 /* ClassroomKeys.swift */; };
 		6720B8E1DD61331B84B85952 /* GroupService.swift in Sources */ = {isa = PBXBuildFile; fileRef = CAF550E7D688091D2FE8A924 /* GroupService.swift */; };
@@ -97,6 +99,7 @@
 		D63F5C52177818808395FC4E /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2E7176E1E0AD996072D160B /* HomeView.swift */; };
 		DB6E4E87841DAECB4109CCB0 /* GroupsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 81B79D33666E3C56957C81DB /* GroupsView.swift */; };
 		DBBF55328134DBB7A32CA326 /* DymeCore in Frameworks */ = {isa = PBXBuildFile; productRef = DD18A77EAFC905F2C7F28B60 /* DymeCore */; };
+		DCEA2FBE4F8F0FE0F6665DCC /* DetourLiveActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CB9842C80D0BD0FCB127E81 /* DetourLiveActivity.swift */; };
 		DFF3F70DB02DC01D6F10977D /* PaperViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = E59E5F67DE78577E154229F2 /* PaperViews.swift */; };
 		E0D50AB1618D917BDB540D0A /* LiveActivityManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E2AFF2B3EAE25D469039E25 /* LiveActivityManager.swift */; };
 		E2BC5A1C875D678EA0D99615 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C98249815571523831C642D /* SettingsView.swift */; };
@@ -209,6 +212,7 @@
 		46818DA103D5EBDBAFF92C1B /* ReviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReviewView.swift; sourceTree = "<group>"; };
 		4ABAD694735900CD9697C1BC /* Dyme.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Dyme.entitlements; sourceTree = "<group>"; };
 		4C98249815571523831C642D /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		4CB9842C80D0BD0FCB127E81 /* DetourLiveActivity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DetourLiveActivity.swift; sourceTree = "<group>"; };
 		5817958228A3FF6AFF22E66B /* FocusActivity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FocusActivity.swift; sourceTree = "<group>"; };
 		698927D0AFA12C94FB294F74 /* ShieldAction.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = ShieldAction.entitlements; sourceTree = "<group>"; };
 		751431D05DA2EC1C97A07AD5 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
@@ -247,6 +251,7 @@
 		EC53955FB9F4C68B72343B34 /* MonitorEvents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MonitorEvents.swift; sourceTree = "<group>"; };
 		EC92ADE7E6F46CE4DAF3A6D8 /* DymeDemo.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = DymeDemo.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		F1FF0FB8A5FBC383561707C2 /* DymeCore */ = {isa = PBXFileReference; lastKnownFileType = folder; name = DymeCore; path = Packages/DymeCore; sourceTree = SOURCE_ROOT; };
+		F529A566BFE5BFF9720EEC7B /* DetourDemoRunner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DetourDemoRunner.swift; sourceTree = "<group>"; };
 		FA3C03B6A63B2A2EFC97200A /* ShareToDyme.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = ShareToDyme.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		FFE9A4BBFB4789BE6B88DE6F /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -354,6 +359,7 @@
 			children = (
 				E88A8CED4181BA42600C1AC3 /* ActivityMonitor.swift */,
 				E5479C34D1E47344EA7C3305 /* ClassroomKeys.swift */,
+				F529A566BFE5BFF9720EEC7B /* DetourDemoRunner.swift */,
 				CAF550E7D688091D2FE8A924 /* GroupService.swift */,
 				7A137C66FDBA7519A44B1065 /* HealthService.swift */,
 				7E2AFF2B3EAE25D469039E25 /* LiveActivityManager.swift */,
@@ -388,6 +394,7 @@
 		734D1F612560247FC2230605 /* DymeWidgets */ = {
 			isa = PBXGroup;
 			children = (
+				4CB9842C80D0BD0FCB127E81 /* DetourLiveActivity.swift */,
 				867B916A4BBAD892D112D24C /* FocusLiveActivity.swift */,
 				E9D03F1FC160846E780F0668 /* Info.plist */,
 			);
@@ -710,6 +717,7 @@
 				E6C25460E54B3D83377A0826 /* CalendarView.swift in Sources */,
 				48A5D62C23FAEC70411A8F05 /* ClassroomKeys.swift in Sources */,
 				67D5300AC5D77FD49A77E4F0 /* DemoData.swift in Sources */,
+				5A20ECC2D36C829045B540FA /* DetourDemoRunner.swift in Sources */,
 				C373BAC93CC4D2DB240314E5 /* DymeApp.swift in Sources */,
 				A13F5DAC064A210583F8A72C /* FocusActivity.swift in Sources */,
 				2CAA3AEE02FAF9916E50698E /* GroupService.swift in Sources */,
@@ -754,6 +762,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				DCEA2FBE4F8F0FE0F6665DCC /* DetourLiveActivity.swift in Sources */,
 				168F5CA2A455C967236C3A61 /* FocusActivity.swift in Sources */,
 				D1F7D445FCF80730A445FFDD /* FocusLiveActivity.swift in Sources */,
 			);
@@ -806,6 +815,7 @@
 				45C563851549E0E6C2FDDE22 /* CalendarView.swift in Sources */,
 				6552BE69FC0BE8513A43FC0C /* ClassroomKeys.swift in Sources */,
 				7D64D74A3108E02BCFB0562D /* DemoData.swift in Sources */,
+				06EE955B6B8F42AF2962CA77 /* DetourDemoRunner.swift in Sources */,
 				9EA4AB0CCC2D40C8783DC932 /* DymeApp.swift in Sources */,
 				199F19F172C629ED6B95869F /* FocusActivity.swift in Sources */,
 				6720B8E1DD61331B84B85952 /* GroupService.swift in Sources */,

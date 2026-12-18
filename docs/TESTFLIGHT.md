@@ -40,7 +40,9 @@ install the TestFlight app. Up to 100 people.
 > 2. Open the day review (chess-style: best move, blunders).
 > 3. Tap "Start focus · 25 min", then go to the Home Screen: the session shows in the Dynamic Island
 >    (iPhone 14 Pro or later) or on the Lock Screen. Long-press it and tap End.
-> 4. Tell us, in one line: would you trust this rating for your own day, or your child's?
+> 4. On the Main tab, tap "Spend 1 hour on Instagram". Watch the Dynamic Island: after 15 seconds (standing in for
+>    one hour) Dyme rates that hour. Try LinkedIn too, which the demo treats as a goal app.
+> 5. Tell us, in one line: would you trust this rating for your own day, or your child's?
 
 **Beta App Review notes**
 > This is a demo build for investors and testers. It uses built-in sample data; no account or login is needed.

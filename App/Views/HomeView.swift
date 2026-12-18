@@ -34,6 +34,8 @@ struct HomeView: View {
 
             BehaviorSection()
 
+            if DemoFlag.isOn { DetourDemoSection() }
+
             Section("Today") {
                 if let e = model.today {
                     ScoreRing(score: e.score, grade: e.grade)
