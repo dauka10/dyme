@@ -160,6 +160,31 @@ today's rating change, never Screen Time minutes.
 
 ---
 
+### Demo: the engine rates a choice (15 seconds stand for 1 hour)
+
+Home → **See the engine rate a choice** (demo builds only, or `-demo YES`). Tap **Spend 1 hour on Instagram** or
+**…on LinkedIn**. Dyme opens the site in Safari and the Dynamic Island counts down 15 seconds. Then the engine rates
+**one hour** of that app on top of today, and the island expands with the verdict. Simulator results on the sample day:
+
+| App | How the demo family set it up | Island | The engine's reason |
+|---|---|---|---|
+| Instagram | detour app | **−15** | "110 min against a limit of 60." |
+| LinkedIn | goal app (job search) | **+6** | "Every goal met." |
+
+What is real and what is compressed:
+- **Compressed:** only the waiting. On a real iPhone the threshold is Screen Time's (`MonitorEvents`, e.g. 60 min of
+  detour apps). The demo waits 15 seconds instead (`DetourDemo.secondsPerDemoHour`).
+- **Real:** the engine and its numbers. It scores a full 60 minutes with the same `BehaviorEngine` as every other day.
+- **Not saved:** the demo hour never enters the signal log, so the stored rating doesn't move and every run gives the
+  same answer (±1 as the time of day moves).
+- **Simulator:** it can't install App Store apps, so the demo opens instagram.com and linkedin.com. On a real iPhone
+  with the apps installed, iOS opens the apps instead (universal links).
+- **Unverified:** on a real device the 60-minute threshold arrives in the DeviceActivityMonitor extension. Whether that
+  extension can update a Live Activity directly is not yet tested; the app (or a notification) may have to show it.
+
+Unattended recording: launch with `-detourDemo instagram` (or `linkedin`); it starts 2 s after launch.
+The verdict lands 2–4 s after the countdown reaches 0:00 (engine plus island update).
+
 ## 4. Outside services: what to set up, and what not to
 
 Dyme has **no server of its own** on purpose: children's Screen Time and Health data never leave the phone, and
@@ -186,6 +211,8 @@ parent ↔ child sync uses the family's own iCloud (CloudKit private database, t
 1. **Problem (30 s):** blockers compete with free iOS Screen Time; parents want proof their kid's day went well.
 2. **Start focus (60 s):** "Start focus" → the countdown appears in the Dynamic Island; open TikTok → the shield shows the goal.
 3. **The rating (90 s):** `-openRating YES` demo: today's change, reasons, "best move" you missed.
+3b. **A choice, rated (45 s):** "Spend 1 hour on Instagram" → 15 s countdown in the island → **−15** with the reason.
+   Then LinkedIn as a goal app → **+6**. Say it out loud: "15 seconds stand for an hour; the engine scores the full hour."
 4. **The engine (60 s):** the behavior report: 100 cases, 5,000 generated days, invariants, *and* the parent-panel result.
 5. **Family (60 s):** parent sees only the rating and band; the child's usage never leaves the child's phone.
 

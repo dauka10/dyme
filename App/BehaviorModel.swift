@@ -66,7 +66,8 @@ final class BehaviorModel: ObservableObject {
         publish()
     }
 
-    private func snapshot(_ day: DayKey, _ now: Date) async -> HealthSnapshot? {
+    /// Today's Health data (sample data in the demo). Also used by the detour demo.
+    func snapshot(_ day: DayKey, _ now: Date) async -> HealthSnapshot? {
         #if DEBUG || DEMO_BUILD
         if DemoData.isRequested { return DemoData.health(for: day) }
         #endif

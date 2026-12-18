@@ -6,7 +6,10 @@ import DymeCore
 
 @main
 struct DymeWidgets: WidgetBundle {
-    var body: some Widget { FocusLiveActivity() }
+    var body: some Widget {
+        FocusLiveActivity()
+        DetourLiveActivity()
+    }
 }
 
 /// A running focus session in the Dynamic Island and on the Lock Screen.
